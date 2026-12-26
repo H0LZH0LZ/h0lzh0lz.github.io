@@ -5,7 +5,7 @@
 - Antworte auf Deutsch und eher knapp. Commit-Texte auf Deutsch, Seite immer in Deutsch und Englisch.
 - Projekte stehen in `docs/projekte.js`. `getestet: true` nur setzen, wenn der Nutzer den Test am Board bestätigt hat.
 - **Nicht aufnehmen** (Wunsch des Nutzers): Klimaknopf, Joysticks, Logik-Atlas. Auch keine Angaben zu Chats, die Seite ist öffentlich.
-- Akzentfarbe der Übersicht ist Dunkelgrau `#3f4348`, im dunklen Design Hellgrau `#c4c7cc` (Wunsch des Nutzers, gilt). Farbig sind nur die Oberkanten der Projekte, die der Retro-Uhr ist schwarz bzw. weiß.
+- Akzentfarbe der Übersicht ist Dunkelgrau `#3f4348`, im dunklen Design Hellgrau `#c4c7cc` (Wunsch des Nutzers, gilt). Auch die Oberkanten der Kacheln sind grau, Projektfarben gibt es auf der Übersicht nicht (Wunsch des Nutzers); auf den Projektseiten bleiben sie.
 - Keine Abrufe von fremden Servern. Version und Datum kommen aus dem Manifest der Projektseiten auf derselben Adresse.
 - `localStorage` teilen sich alle Projektseiten, darum Präfix `uebersicht.`.
 - Aufbau (Wunsch des Nutzers): Sprache, Darstellung und alle Projekte mit Version stehen im Seitenmenü, keine zusätzliche Liste oben. Die Einträge springen zur Kachel. Sortiert wird alphabetisch.
