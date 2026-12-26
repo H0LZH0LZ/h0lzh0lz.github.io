@@ -10,7 +10,7 @@
 // Version und Datum holt sich die Seite selbst.
 var PROJEKTE = [
   { repo: 'esp32-retro-clock', werte: { seconds: 1 }, wechsel: 'boot', key: '#kKey', boot: '#kBoot', tasten: ['Die acht Stile wechseln von selbst, BOOT schaltet weiter, KEY zeigt das Datum.', 'The eight styles change by themselves, BOOT goes to the next, KEY shows the date.'],
-    getestet: false, name: ['Retro-Uhr', 'Retro Clock'],
+    getestet: false, bildEn: true, name: ['Retro-Uhr', 'Retro Clock'],
     text: ['Eine Uhr, acht Anzeigen von früher: Klappen, Nixie, VFD, LED, LCD, Punktmatrix, Wortuhr und Stromzähler.', 'One clock, eight displays from the past: split-flap, Nixie, VFD, LED, LCD, dot matrix, word clock and power meter.'] },
   { repo: 'esp32-mvv-abfahrt', key: '[data-k=key]', boot: '[data-k=boot]', tasten: ['BOOT wechselt die Haltestelle, KEY filtert.', 'BOOT changes the stop, KEY filters.'],
     getestet: false, bildEn: true, name: ['MVV-Abfahrtstafel', 'MVV Departure Board'],
