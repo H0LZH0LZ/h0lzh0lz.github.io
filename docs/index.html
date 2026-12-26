@@ -82,7 +82,6 @@ html:not(.navoff) main{max-width:1200px}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;text-align:center;font-size:15px;font-weight:600;color:var(--fg);text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad)}
 .links a:hover{background:var(--hov)}
-.links a.main{color:var(--accfg);background:var(--acc);border-color:var(--acc)}.links a.main:hover{background:var(--acc);opacity:.85}
 footer{font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -141,7 +140,7 @@ footer{font-size:14px;color:var(--mute)}
         '<p class="txt">' + esc(T(p.text)) + '</p>' +
         '<p class="st"><span class="chip ' + (p.getestet ? 'ok' : 'open') + '">' + (p.getestet ? T(['am Board getestet', 'tested on the board']) : T(['noch nicht am Board getestet', 'not yet tested on the board'])) + '</span>' +
         (i.date ? '<span>' + T(['veröffentlicht am ', 'published ']) + i.date.toLocaleDateString(en() ? 'en-GB' : 'de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '</span>' : '') + '</p>' +
-        '<div class="links">' + link(base + q, T(['Projektseite', 'Project page']), 'main', true) + link(base + (p.demo === undefined ? 'demo/' : p.demo) + q + (p.demoAnker || ''), 'Demo', '', true) +
+        '<div class="links">' + link(base + q, T(['Projektseite', 'Project page']), '', true) + link(base + (p.demo === undefined ? 'demo/' : p.demo) + q + (p.demoAnker || ''), 'Demo', '', true) +
         link(base + T(pdf), T(['Schnellstart (PDF)', 'Quick start (PDF)']), '', true) + link('https://github.com/H0LZH0LZ/' + p.repo + (en() ? '/blob/' + (p.zweig || 'main') + '/README.en.md' : ''), 'GitHub', '', true) +
         '</div></div></article>';
     }).join('');
