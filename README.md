@@ -2,7 +2,7 @@
 
 🇩🇪 **Deutsch** · 🇬🇧 [English](README.en.md)
 
-Quelle der Übersichtsseite **https://h0lzh0lz.github.io/** mit allen ESP32-Projekten: Bild, Version, Teststand und Links zu Demo, Projektseite, Schnellstart und GitHub.
+Quelle der Übersichtsseite **https://h0lzh0lz.github.io/** mit allen ESP32-Projekten: laufendes Display zum Ausprobieren, Version, Teststand und Links zu Demo, Projektseite, Schnellstart und GitHub.
 
 - **Neues Projekt oder Teststand ändern:** Eintrag in [`docs/projekte.js`](docs/projekte.js), Bild mit 640 × 340 Pixeln in `docs/img/`.
 - **Version und Datum** holt sich die Seite selbst aus dem Installer jeder Projektseite, hier ist nichts zu pflegen.

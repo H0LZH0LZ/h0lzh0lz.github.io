@@ -15,6 +15,7 @@ var KEY = 'uebersicht.';
   if (t === 'light' || t === 'dark') { d.setAttribute('data-theme', t); d.style.colorScheme = t; }
   var m = /[?&]lang=(de|en)(&|$)/.exec(location.search);
   if (m) { l = m[1]; }
+  try { if (localStorage.getItem(KEY + 'navoff') === '1') { d.classList.add('navoff'); } } catch (e) {}
   d.lang = l === 'de' || l === 'en' ? l : /^de/i.test(navigator.language || '') ? 'de' : 'en';
 })();
 </script>
@@ -32,20 +33,44 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:400 16p
 a{color:var(--acc)}
 html[lang="de"] [data-l="en"],html[lang="en"] [data-l="de"]{display:none!important}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-header{position:sticky;top:0;z-index:5;padding-top:var(--sat);background:var(--card);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:8px;max-width:1160px;min-height:64px;margin:0 auto;padding:0 16px}
+:root{--hh:64px;--nw:312px}
+html{scroll-padding-top:calc(var(--hh) + var(--sat) + 16px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;min-height:calc(var(--hh) + var(--sat));padding:var(--sat) 16px 0 10px;background:var(--card);border-bottom:1px solid var(--line)}
 h1{flex:1;min-width:0;margin:0;font-size:18px;font-weight:700}
-select{min-height:44px;max-width:38vw;padding:0 8px;font:inherit;font-size:16px;color:var(--fg);background:var(--card2);border:1px solid var(--line);border-radius:var(--rad)}
+#menuBtn{flex:none;width:44px;height:44px;padding:0;font:inherit;font-size:20px;line-height:1;color:var(--fg);background:none;border:0;border-radius:var(--rad);cursor:pointer}
+#menuBtn:hover{background:var(--hov)}
+#nav{position:fixed;left:0;top:calc(var(--hh) + var(--sat));bottom:0;z-index:25;width:min(82vw,var(--nw));padding:16px 12px 24px;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-right:1px solid var(--line);transform:translateX(-105%);visibility:hidden;transition:transform .2s,visibility .2s}
+#nav label{display:block;margin:0 4px 4px;font-size:13px;color:var(--mute)}
+#nav select{display:block;width:100%;min-height:44px;margin:0 0 14px;padding:0 10px;font:inherit;font-size:16px;color:var(--fg);background:var(--card2);border:1px solid var(--line);border-radius:var(--rad)}
+#nav h3{margin:18px 4px 6px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mute)}
+#nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;color:var(--fg);text-decoration:none;border-radius:var(--rad)}
+#nav a:hover{background:var(--hov)}#nav a.cur{background:var(--hov);font-weight:600}
+#nav .n{flex:1;min-width:0}#nav .v{flex:none;font-size:13px;font-weight:400;color:var(--mute)}
+.dot{flex:none;width:10px;height:10px;border-radius:2px;background:var(--c)}
+#shade{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+html.navopen #nav{transform:none;visibility:visible}html.navopen #shade{opacity:1;visibility:visible}
+@media (min-width:1000px){#nav{transform:none;visibility:visible}#shade{display:none}main{margin-left:var(--nw)!important}
+ html.navoff #nav{transform:translateX(-105%);visibility:hidden}html.navoff main{margin-left:auto!important}}
+@media (prefers-reduced-motion:reduce){#nav,#shade{transition:none}}
 main{max-width:1160px;margin:0 auto;padding:20px 16px 32px}
+html:not(.navoff) main{max-width:1200px}
 .intro{padding:20px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:var(--rad)}
 .intro h2{margin:0 0 8px;font-size:24px;line-height:1.2;text-wrap:balance}
 .intro p{max-width:70ch;margin:8px 0 0}
 #list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin:20px 0}
 .p{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:var(--rad);overflow:hidden}
-.p .pic{display:block;padding:14px 12px 4px}
-/* Anzeige im gezeichneten T-Display-S3: Das Board ist der Hintergrund, der Innenabstand legt das Bild auf die sichtbare Fläche */
-.p img{display:block;width:100%;height:auto;aspect-ratio:auto;padding:3.22% 22.85% 3.79% 10.92%;border-radius:0;box-shadow:none;image-rendering:auto;
- background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 1584 668' width='1584' height='668'%3E%3Cdefs%3E%3ClinearGradient id='platine' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232a2c30'/%3E%3Cstop offset='.06' stop-color='%2317181b'/%3E%3Cstop offset='1' stop-color='%230d0e10'/%3E%3C/linearGradient%3E%3ClinearGradient id='klar' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.5'/%3E%3Cstop offset='.25' stop-color='%23fff' stop-opacity='.16'/%3E%3Cstop offset='.8' stop-color='%23fff' stop-opacity='.2'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='.55'/%3E%3C/linearGradient%3E%3ClinearGradient id='glas' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314171f'/%3E%3Cstop offset='.5' stop-color='%230a0c11'/%3E%3Cstop offset='1' stop-color='%230d1017'/%3E%3C/linearGradient%3E%3ClinearGradient id='blau' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%231d4f78'/%3E%3Cstop offset='.5' stop-color='%233a86b4'/%3E%3Cstop offset='1' stop-color='%2327658f'/%3E%3C/linearGradient%3E%3ClinearGradient id='folie' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%235d4526'/%3E%3Cstop offset='.5' stop-color='%238d6a3c'/%3E%3Cstop offset='1' stop-color='%234c3820'/%3E%3C/linearGradient%3E%3ClinearGradient id='metall' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%239a9ea3'/%3E%3Cstop offset='.12' stop-color='%23e3e5e7'/%3E%3Cstop offset='.5' stop-color='%23f4f5f6'/%3E%3Cstop offset='.88' stop-color='%23cfd2d5'/%3E%3Cstop offset='1' stop-color='%23868a8f'/%3E%3C/linearGradient%3E%3CradialGradient id='kappe' cx='.45' cy='.4' r='.75'%3E%3Cstop offset='0' stop-color='%23f7f6ef'/%3E%3Cstop offset='1' stop-color='%23d3d2c7'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='8' y='16' width='1530' height='644' rx='30' fill='%23000' opacity='.13'/%3E%3Crect x='1246' y='640' width='44' height='20' rx='4' fill='%234a4d52'/%3E%3Crect x='0' y='4' width='1530' height='644' rx='30' fill='url(%23platine)'/%3E%3Cpath d='M30 4H104V648H30Q0 648 0 618V34Q0 4 30 4Z' fill='url(%23klar)' stroke='%23c9ced3' stroke-width='3'/%3E%3Crect x='13' y='131' width='86' height='370' fill='%23c5cbd0'/%3E%3Cg transform='translate(80 452) rotate(-90) scale(0.0720 -0.0720)' fill='%234b4f54'%3E%3Cpath transform='translate(0)' d='M89 0V710H159V62H569V0Z'/%3E%3Cpath transform='translate(625)' d='M89 0V710H159V0Z'/%3E%3Cpath transform='translate(915)' d='M89 0V710H159V62H569V0Z'/%3E%3Cpath transform='translate(1540)' d='M93 710 325 328 559 710H635L360 264V0H290V266L16 710Z'/%3E%3Cpath transform='translate(2233)' d='M374 -5Q303 -5 242 26Q181 56 136 108Q91 160 66 224Q42 288 42 356Q42 428 66 492Q91 557 135 607Q179 657 239 686Q299 715 370 715Q475 715 541 672Q607 629 641 560L587 524Q553 590 496 621Q439 652 369 652Q310 652 262 627Q215 602 181 560Q147 518 130 465Q112 412 112 355Q112 295 132 242Q152 188 189 146Q226 105 274 82Q323 58 379 58Q444 58 502 90Q560 123 613 191V117Q512 -5 374 -5ZM602 295H444V349H661V0H602Z'/%3E%3Cpath transform='translate(2991)' d='M375 -5Q300 -5 239 25Q178 55 134 106Q90 158 66 222Q42 287 42 355Q42 426 67 490Q92 555 138 606Q183 656 244 686Q305 715 376 715Q451 715 512 684Q573 653 616 601Q660 549 684 485Q708 421 708 354Q708 283 683 218Q658 154 613 104Q568 53 507 24Q446 -5 375 -5ZM112 355Q112 297 131 244Q150 190 185 148Q220 107 268 82Q317 58 375 58Q436 58 484 84Q533 109 568 152Q602 194 620 247Q638 300 638 355Q638 413 619 466Q600 519 564 561Q529 603 481 627Q433 651 375 651Q315 651 266 626Q218 601 184 558Q149 516 130 463Q112 410 112 355Z'/%3E%3C/g%3E%3Cg stroke='%23dfe3e6' stroke-width='3'%3E%3Ccircle cx='66' cy='68' r='29' fill='%23a9afb4'/%3E%3Ccircle cx='66' cy='584' r='29' fill='%23a9afb4'/%3E%3C/g%3E%3Cg fill='%23e9ecee' opacity='.8'%3E%3Ccircle cx='60' cy='61' r='13'/%3E%3Ccircle cx='60' cy='577' r='13'/%3E%3C/g%3E%3Crect x='1364' y='4' width='54' height='644' fill='url(%23klar)' stroke='%23c9ced3' stroke-width='2.500'/%3E%3Crect x='1320' y='106' width='56' height='452' rx='3' fill='url(%23folie)'/%3E%3Crect x='105' y='0' width='1262' height='652' rx='5' fill='url(%23glas)' stroke='%2333363d' stroke-width='3'/%3E%3Crect x='1330' y='106' width='40' height='452' fill='url(%23folie)'/%3E%3Cpath d='M1274 14H1346L1356 60V592L1346 638H1274Z' fill='url(%23blau)'/%3E%3Crect x='1294' y='131' width='17' height='394' rx='2' fill='%234f7290' stroke='%231f4a69' stroke-width='2'/%3E%3Cg%3E%3Cg fill='%238b9095'%3E%3Crect x='1428' y='50' width='100' height='12' rx='3'/%3E%3Crect x='1428' y='130' width='100' height='12' rx='3'/%3E%3C/g%3E%3Crect x='1436' y='42' width='84' height='108' rx='8' fill='url(%23metall)' stroke='%2363676c' stroke-width='2'/%3E%3Cellipse cx='1478' cy='96' rx='29' ry='40' fill='%238f9290'/%3E%3Cellipse cx='1478' cy='96' rx='26' ry='37' fill='url(%23kappe)'/%3E%3C/g%3E%3Cg%3E%3Cg fill='%238b9095'%3E%3Crect x='1428' y='510' width='100' height='12' rx='3'/%3E%3Crect x='1428' y='590' width='100' height='12' rx='3'/%3E%3C/g%3E%3Crect x='1436' y='502' width='84' height='108' rx='8' fill='url(%23metall)' stroke='%2363676c' stroke-width='2'/%3E%3Cellipse cx='1478' cy='556' rx='29' ry='40' fill='%238f9290'/%3E%3Cellipse cx='1478' cy='556' rx='26' ry='37' fill='url(%23kappe)'/%3E%3C/g%3E%3Cg fill='%23b6babe' stroke='%23777b80' stroke-width='2'%3E%3Crect x='1428' y='205' width='24' height='16' rx='3'/%3E%3Crect x='1428' y='431' width='24' height='16' rx='3'/%3E%3C/g%3E%3Crect x='1392' y='216' width='181' height='220' rx='9' fill='url(%23metall)' stroke='%236b6f74' stroke-width='3'/%3E%3Cpath d='M1562 219V433' stroke='%239b9fa4' stroke-width='3'/%3E%3Cg fill='%23c3c6c9' stroke='%2385898e' stroke-width='2'%3E%3Crect x='1438' y='272' width='16' height='20' rx='4'/%3E%3Crect x='1438' y='360' width='16' height='20' rx='4'/%3E%3C/g%3E%3Cpath d='M1552 263H1512q-10 0-10 10v18q0 10 10 10H1552' fill='none' stroke='%233a3d41' stroke-width='7'/%3E%3Cpath d='M1552 351H1512q-10 0-10 10v18q0 10 10 10H1552' fill='none' stroke='%233a3d41' stroke-width='7'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.p .pic{padding:14px 12px 4px}
+/* Das gezeichnete T-Display-S3 ist der Hintergrund, auf der sichtbaren Fläche liegt erst ein Bild, dann die laufende Demo */
+.board{position:relative;aspect-ratio:1584/668;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 1584 668' width='1584' height='668'%3E%3Cdefs%3E%3ClinearGradient id='platine' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232a2c30'/%3E%3Cstop offset='.06' stop-color='%2317181b'/%3E%3Cstop offset='1' stop-color='%230d0e10'/%3E%3C/linearGradient%3E%3ClinearGradient id='klar' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.5'/%3E%3Cstop offset='.25' stop-color='%23fff' stop-opacity='.16'/%3E%3Cstop offset='.8' stop-color='%23fff' stop-opacity='.2'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='.55'/%3E%3C/linearGradient%3E%3ClinearGradient id='glas' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314171f'/%3E%3Cstop offset='.5' stop-color='%230a0c11'/%3E%3Cstop offset='1' stop-color='%230d1017'/%3E%3C/linearGradient%3E%3ClinearGradient id='blau' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%231d4f78'/%3E%3Cstop offset='.5' stop-color='%233a86b4'/%3E%3Cstop offset='1' stop-color='%2327658f'/%3E%3C/linearGradient%3E%3ClinearGradient id='folie' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%235d4526'/%3E%3Cstop offset='.5' stop-color='%238d6a3c'/%3E%3Cstop offset='1' stop-color='%234c3820'/%3E%3C/linearGradient%3E%3ClinearGradient id='metall' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%239a9ea3'/%3E%3Cstop offset='.12' stop-color='%23e3e5e7'/%3E%3Cstop offset='.5' stop-color='%23f4f5f6'/%3E%3Cstop offset='.88' stop-color='%23cfd2d5'/%3E%3Cstop offset='1' stop-color='%23868a8f'/%3E%3C/linearGradient%3E%3CradialGradient id='kappe' cx='.45' cy='.4' r='.75'%3E%3Cstop offset='0' stop-color='%23f7f6ef'/%3E%3Cstop offset='1' stop-color='%23d3d2c7'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='8' y='16' width='1530' height='644' rx='30' fill='%23000' opacity='.13'/%3E%3Crect x='1246' y='640' width='44' height='20' rx='4' fill='%234a4d52'/%3E%3Crect x='0' y='4' width='1530' height='644' rx='30' fill='url(%23platine)'/%3E%3Cpath d='M30 4H104V648H30Q0 648 0 618V34Q0 4 30 4Z' fill='url(%23klar)' stroke='%23c9ced3' stroke-width='3'/%3E%3Crect x='13' y='131' width='86' height='370' fill='%23c5cbd0'/%3E%3Cg transform='translate(80 452) rotate(-90) scale(0.0720 -0.0720)' fill='%234b4f54'%3E%3Cpath transform='translate(0)' d='M89 0V710H159V62H569V0Z'/%3E%3Cpath transform='translate(625)' d='M89 0V710H159V0Z'/%3E%3Cpath transform='translate(915)' d='M89 0V710H159V62H569V0Z'/%3E%3Cpath transform='translate(1540)' d='M93 710 325 328 559 710H635L360 264V0H290V266L16 710Z'/%3E%3Cpath transform='translate(2233)' d='M374 -5Q303 -5 242 26Q181 56 136 108Q91 160 66 224Q42 288 42 356Q42 428 66 492Q91 557 135 607Q179 657 239 686Q299 715 370 715Q475 715 541 672Q607 629 641 560L587 524Q553 590 496 621Q439 652 369 652Q310 652 262 627Q215 602 181 560Q147 518 130 465Q112 412 112 355Q112 295 132 242Q152 188 189 146Q226 105 274 82Q323 58 379 58Q444 58 502 90Q560 123 613 191V117Q512 -5 374 -5ZM602 295H444V349H661V0H602Z'/%3E%3Cpath transform='translate(2991)' d='M375 -5Q300 -5 239 25Q178 55 134 106Q90 158 66 222Q42 287 42 355Q42 426 67 490Q92 555 138 606Q183 656 244 686Q305 715 376 715Q451 715 512 684Q573 653 616 601Q660 549 684 485Q708 421 708 354Q708 283 683 218Q658 154 613 104Q568 53 507 24Q446 -5 375 -5ZM112 355Q112 297 131 244Q150 190 185 148Q220 107 268 82Q317 58 375 58Q436 58 484 84Q533 109 568 152Q602 194 620 247Q638 300 638 355Q638 413 619 466Q600 519 564 561Q529 603 481 627Q433 651 375 651Q315 651 266 626Q218 601 184 558Q149 516 130 463Q112 410 112 355Z'/%3E%3C/g%3E%3Cg stroke='%23dfe3e6' stroke-width='3'%3E%3Ccircle cx='66' cy='68' r='29' fill='%23a9afb4'/%3E%3Ccircle cx='66' cy='584' r='29' fill='%23a9afb4'/%3E%3C/g%3E%3Cg fill='%23e9ecee' opacity='.8'%3E%3Ccircle cx='60' cy='61' r='13'/%3E%3Ccircle cx='60' cy='577' r='13'/%3E%3C/g%3E%3Crect x='1364' y='4' width='54' height='644' fill='url(%23klar)' stroke='%23c9ced3' stroke-width='2.500'/%3E%3Crect x='1320' y='106' width='56' height='452' rx='3' fill='url(%23folie)'/%3E%3Crect x='105' y='0' width='1262' height='652' rx='5' fill='url(%23glas)' stroke='%2333363d' stroke-width='3'/%3E%3Crect x='1330' y='106' width='40' height='452' fill='url(%23folie)'/%3E%3Cpath d='M1274 14H1346L1356 60V592L1346 638H1274Z' fill='url(%23blau)'/%3E%3Crect x='1294' y='131' width='17' height='394' rx='2' fill='%234f7290' stroke='%231f4a69' stroke-width='2'/%3E%3Cg%3E%3Cg fill='%238b9095'%3E%3Crect x='1428' y='50' width='100' height='12' rx='3'/%3E%3Crect x='1428' y='130' width='100' height='12' rx='3'/%3E%3C/g%3E%3Crect x='1436' y='42' width='84' height='108' rx='8' fill='url(%23metall)' stroke='%2363676c' stroke-width='2'/%3E%3Cellipse cx='1478' cy='96' rx='29' ry='40' fill='%238f9290'/%3E%3Cellipse cx='1478' cy='96' rx='26' ry='37' fill='url(%23kappe)'/%3E%3C/g%3E%3Cg%3E%3Cg fill='%238b9095'%3E%3Crect x='1428' y='510' width='100' height='12' rx='3'/%3E%3Crect x='1428' y='590' width='100' height='12' rx='3'/%3E%3C/g%3E%3Crect x='1436' y='502' width='84' height='108' rx='8' fill='url(%23metall)' stroke='%2363676c' stroke-width='2'/%3E%3Cellipse cx='1478' cy='556' rx='29' ry='40' fill='%238f9290'/%3E%3Cellipse cx='1478' cy='556' rx='26' ry='37' fill='url(%23kappe)'/%3E%3C/g%3E%3Cg fill='%23b6babe' stroke='%23777b80' stroke-width='2'%3E%3Crect x='1428' y='205' width='24' height='16' rx='3'/%3E%3Crect x='1428' y='431' width='24' height='16' rx='3'/%3E%3C/g%3E%3Crect x='1392' y='216' width='181' height='220' rx='9' fill='url(%23metall)' stroke='%236b6f74' stroke-width='3'/%3E%3Cpath d='M1562 219V433' stroke='%239b9fa4' stroke-width='3'/%3E%3Cg fill='%23c3c6c9' stroke='%2385898e' stroke-width='2'%3E%3Crect x='1438' y='272' width='16' height='20' rx='4'/%3E%3Crect x='1438' y='360' width='16' height='20' rx='4'/%3E%3C/g%3E%3Cpath d='M1552 263H1512q-10 0-10 10v18q0 10 10 10H1552' fill='none' stroke='%233a3d41' stroke-width='7'/%3E%3Cpath d='M1552 351H1512q-10 0-10 10v18q0 10 10 10H1552' fill='none' stroke='%233a3d41' stroke-width='7'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.board img,.board iframe{position:absolute;left:10.92%;top:7.63%;width:66.22%;height:83.38%;border:0;background:#000}
+.board iframe{opacity:0;transition:opacity .3s}.board iframe.on{opacity:1}
+.board button{position:absolute;left:88%;width:12%;height:34%;padding:0;background:none;border:0;border-radius:var(--rad);cursor:pointer;touch-action:manipulation}
+.board .key{top:0}.board .boot{bottom:0}
+.board button::after{content:"";position:absolute;left:50%;top:45%;width:46%;height:47%;border-radius:4px;transform:translate(-50%,-50%)}
+.board .boot::after{top:54%}
+.board button:hover::after{box-shadow:0 0 0 3px var(--acc)}.board button:active::after{background:rgba(0,0,0,.35)}
+.live{margin:6px 0 0;font-size:13px;text-align:center;color:var(--mute)}
 .p .in{display:flex;flex:1;flex-direction:column;padding:14px 16px 16px}
 .p h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font-size:19px;line-height:1.25}
 .p h3 a{color:inherit;text-decoration:none}.p h3 a:hover{text-decoration:underline}
@@ -58,40 +83,30 @@ main{max-width:1160px;margin:0 auto;padding:20px 16px 32px}
 .links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;text-align:center;font-size:15px;font-weight:600;color:var(--fg);text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad)}
 .links a:hover{background:var(--hov)}
 .links a.main{color:var(--accfg);background:var(--acc);border-color:var(--acc)}.links a.main:hover{background:var(--acc);opacity:.85}
-.all{margin:20px 0 0;padding:16px 20px 8px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad)}
-.all h2{margin:0 0 8px;font-size:18px}
-.all table{width:100%;border-collapse:collapse;font-size:15px}
-.all th{padding:6px 12px 6px 0;text-align:left;font-size:13px;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line)}
-.all td{padding:4px 12px 4px 0;border-bottom:1px solid var(--line);white-space:nowrap}
-.all tr:last-child td{border-bottom:0}
-.all td:first-child{font-weight:700;white-space:normal}
-.all td a{display:inline-flex;align-items:center;min-height:36px}
-.all td:first-child a{color:inherit;text-decoration:none}.all td:first-child a:hover{text-decoration:underline}
-.all .dot{display:inline-block;flex:none;width:10px;height:10px;margin-right:10px;border-radius:2px;background:var(--c)}
-.all .chip{font-size:13px}
-.all .lk a{margin-right:14px}
-@media (max-width:860px){.all{padding:14px 16px 4px}.all thead{display:none}.all table,.all tbody{display:block}
- .all tr{display:grid;grid-template-columns:1fr auto auto;gap:0 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.all tr:last-child{border-bottom:0}
- .all td{padding:0;border:0}.all td.dt{display:none}.all td.lk{grid-column:1/-1}.all .lk a{min-height:44px;margin-right:18px}.all td:nth-child(3){order:0}.all td:first-child{order:0}.all td:nth-child(2){order:1;min-width:48px;text-align:right}.all td.lk{order:2}}
-.p.ohne img{width:79%;aspect-ratio:320/170;height:auto;margin:0 auto;padding:0;background:none;border-radius:var(--rad)}
 footer{font-size:14px;color:var(--mute)}
 </style>
 </head>
 <body>
-<header><div class="bar">
+<header>
+ <button id="menuBtn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menü / Menu">☰</button>
  <h1><span data-l="de">ESP32-Projekte</span><span data-l="en">ESP32 projects</span></h1>
- <select id="sLang" aria-label="Sprache / Language"><option value="de">Deutsch</option><option value="en">English</option></select>
- <select id="sTheme" aria-label="Darstellung / Appearance"><option value="auto">Auto</option><option value="light">Hell</option><option value="dark">Dunkel</option></select>
-</div></header>
+</header>
+<div id="shade"></div>
+<nav id="nav" aria-label="Menü / Menu">
+ <label for="sLang">Sprache / Language</label>
+ <select id="sLang"><option value="de">Deutsch</option><option value="en">English</option></select>
+ <label for="sTheme"><span data-l="de">Darstellung</span><span data-l="en">Appearance</span></label>
+ <select id="sTheme"><option value="auto">Auto</option><option value="light">Hell</option><option value="dark">Dunkel</option></select>
+ <h3><span data-l="de">Projekte</span><span data-l="en">Projects</span></h3>
+ <div id="navList"></div>
+ <h3><span data-l="de">Mehr</span><span data-l="en">More</span></h3>
+ <a href="https://github.com/H0LZH0LZ" target="_blank" rel="noopener">GitHub ↗</a>
+</nav>
 <main>
  <section class="intro">
   <h2><span data-l="de">Kleine Displays, die etwas können</span><span data-l="en">Small displays that do something useful</span></h2>
-  <p data-l="de">Alle Projekte laufen auf dem <a href="https://github.com/Xinyuan-LilyGO/T-Display-S3" target="_blank" rel="noopener">LILYGO T-Display-S3</a>, einem ESP32 mit 1,9-Zoll-Display. Jede Demo läuft im Browser, ohne Board. Die Firmware spielst du auf der jeweiligen Projektseite mit Chrome oder Edge am PC auf, oder du baust sie mit Arduino IDE oder PlatformIO selbst.</p>
-  <p data-l="en">All projects run on the <a href="https://github.com/Xinyuan-LilyGO/T-Display-S3" target="_blank" rel="noopener">LILYGO T-Display-S3</a>, an ESP32 with a 1.9-inch display. Every demo runs in the browser, no board needed. Install the firmware from the project page with Chrome or Edge on a PC, or build it yourself with the Arduino IDE or PlatformIO.</p>
- </section>
- <section class="all" aria-labelledby="allH">
-  <h2 id="allH"><span data-l="de">Alle Projekte auf einen Blick</span><span data-l="en">All projects at a glance</span></h2>
-  <div id="table"></div>
+  <p data-l="de">Alle Projekte laufen auf dem <a href="https://github.com/Xinyuan-LilyGO/T-Display-S3" target="_blank" rel="noopener">LILYGO T-Display-S3</a>, einem ESP32 mit 1,9-Zoll-Display. Jede Demo läuft im Browser, ohne Board; die Displays unten laufen schon, tippe auf ihre Tasten. Die Firmware spielst du auf der jeweiligen Projektseite mit Chrome oder Edge am PC auf, oder du baust sie mit Arduino IDE oder PlatformIO selbst.</p>
+  <p data-l="en">All projects run on the <a href="https://github.com/Xinyuan-LilyGO/T-Display-S3" target="_blank" rel="noopener">LILYGO T-Display-S3</a>, an ESP32 with a 1.9-inch display. Every demo runs in the browser, no board needed; the displays below are already running, try their buttons. Install the firmware from the project page with Chrome or Edge on a PC, or build it yourself with the Arduino IDE or PlatformIO.</p>
  </section>
  <div id="list"></div>
  <noscript><p>Bitte JavaScript einschalten. / Please enable JavaScript.</p></noscript>
@@ -112,19 +127,15 @@ footer{font-size:14px;color:var(--mute)}
 
   function draw() {
     var q = '?lang=' + root.lang;
-    document.getElementById('table').innerHTML = '<table><thead><tr>' + [['Projekt', 'Project'], 'Version', ['Teststand', 'Test status'], ['Veröffentlicht', 'Published'], 'Links'].map(function (h) { return '<th>' + T(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      PROJEKTE.map(function (p) {
-        var base = '/' + p.repo + '/', i = info[p.repo] || {}, pdf = p.pdf || ['Schnellstart.pdf', 'Quick-start.pdf'];
-        return '<tr style="--c:' + p.farbe + '"><td><a href="' + base + q + '" target="_blank" rel="noopener"><span class="dot"></span>' + esc(T(p.name)) + '</a></td>' +
-          '<td>' + (i.version ? esc(i.version) : '–') + '</td><td><span class="chip ' + (p.getestet ? 'ok' : 'open') + '">' + (p.getestet ? T(['getestet', 'tested']) : T(['offen', 'open'])) + '</span></td>' +
-          '<td class="dt">' + (i.date ? i.date.toLocaleDateString(en() ? 'en-GB' : 'de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '–') + '</td>' +
-          '<td class="lk">' + link(base + (p.demo === undefined ? 'demo/' : p.demo) + q + (p.demoAnker || ''), 'Demo', '', true) + link(base + T(pdf), T(['Schnellstart', 'Quick start']), '', true) + link('https://github.com/H0LZH0LZ/' + p.repo + (en() ? '/blob/' + (p.zweig || 'main') + '/README.en.md' : ''), 'GitHub', '', true) + '</td></tr>';
-      }).join('') + '</tbody></table>';
+    PROJEKTE.sort(function (a, b) { return T(a.name).localeCompare(T(b.name), root.lang); });   // alphabetisch in der gewählten Sprache
+    document.getElementById('navList').innerHTML = PROJEKTE.map(function (p) { return '<a href="#' + p.repo + '" style="--c:' + p.farbe + '"><span class="dot"></span><span class="n">' + esc(T(p.name)) + '</span><span class="v">' + (info[p.repo] && info[p.repo].version ? 'v' + esc(info[p.repo].version) : '') + '</span></a>'; }).join('');
     list.innerHTML = PROJEKTE.map(function (p) {
       var base = '/' + p.repo + '/', i = info[p.repo] || {}, pdf = p.pdf || ['Schnellstart.pdf', 'Quick-start.pdf'];
       var img = 'img/' + p.repo.replace('esp32-', '') + (en() && p.bildEn ? '-en' : '') + '.png';
-      return '<article class="p' + (p.ohneBoard ? ' ohne' : '') + '" id="' + p.repo + '" style="--c:' + p.farbe + '">' +
-        '<a class="pic" href="' + base + q + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="' + img + '" width="640" height="340" alt="" loading="lazy"></a>' +
+      return '<article class="p" id="' + p.repo + '" style="--c:' + p.farbe + '">' +
+        '<div class="pic"><div class="board" data-k="' + p.repo + '"><img src="' + img + '" width="640" height="340" alt="" loading="lazy">' +
+        '<button type="button" class="key" aria-label="' + esc(T(p.name)) + ': KEY"></button><button type="button" class="boot" aria-label="' + esc(T(p.name)) + ': BOOT"></button></div>' +
+        '<p class="live">' + esc(T(p.tasten)) + '</p></div>' +
         '<div class="in"><h3>' + link(base + q, esc(T(p.name)), '', true) + (i.version ? '<span class="ver">v' + esc(i.version) + '</span>' : '') + '</h3>' +
         '<p class="txt">' + esc(T(p.text)) + '</p>' +
         '<p class="st"><span class="chip ' + (p.getestet ? 'ok' : 'open') + '">' + (p.getestet ? T(['am Board getestet', 'tested on the board']) : T(['noch nicht am Board getestet', 'not yet tested on the board'])) + '</span>' +
@@ -133,9 +144,64 @@ footer{font-size:14px;color:var(--mute)}
         link(base + T(pdf), T(['Schnellstart (PDF)', 'Quick start (PDF)']), '', true) + link('https://github.com/H0LZH0LZ/' + p.repo + (en() ? '/blob/' + (p.zweig || 'main') + '/README.en.md' : ''), 'GitHub', '', true) +
         '</div></div></article>';
     }).join('');
+    watch();
     document.title = T(['ESP32-Projekte', 'ESP32 projects']);
     sLang.value = root.lang;
     [['Automatisch', 'Automatic'], ['Hell', 'Light'], ['Dunkel', 'Dark']].forEach(function (t, k) { sTheme.options[k].text = T(t); });
+  }
+
+  // ---- Live-Displays: die Demo jedes Projekts läuft in einem Rahmen auf dem Display, sichtbar ist nur ihr Bildschirm.
+  // Alles liegt auf derselben Adresse, darum kann diese Seite den Rahmen gestalten und die Tasten der Demo drücken.
+  var seen = null, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function project(b) { return PROJEKTE.filter(function (p) { return p.repo === b.getAttribute('data-k'); })[0]; }
+  function start(b) {
+    if (b.querySelector('iframe')) { return; }
+    var p = project(b), f = document.createElement('iframe'), sel = p.bild || '#lcd';
+    f.title = T(p.name) + ' – Demo'; f.tabIndex = -1;
+    f.src = '/' + p.repo + '/' + (p.live || 'demo/') + '?lang=' + root.lang + (p.liveZusatz || '');
+    f.onload = function () {
+      var d, tries = 0;
+      try { d = f.contentDocument; } catch (e) {}
+      if (!d || !d.querySelector(sel)) { f.remove(); b.setAttribute('data-aus', ''); return; }   // nicht erreichbar: das Bild bleibt stehen
+      var c = d.createElement('style');
+      c.textContent = 'html,body{overflow:hidden!important;background:#000!important}body *{visibility:hidden!important}' +
+        sel + '{visibility:visible!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#000!important;z-index:99999!important}' +
+        'body :has(' + sel + '){transform:none!important;filter:none!important;contain:none!important;overflow:visible!important;backdrop-filter:none!important}';
+      d.head.appendChild(c);
+      setTimeout(function () { f.classList.add('on'); }, 700);
+    };
+    b.insertBefore(f, b.querySelector('button'));
+  }
+  function stop(b) { var f = b.querySelector('iframe'); if (f) { f.remove(); } }
+  function watch() {
+    if (seen) { seen.disconnect(); }
+    var boards = [].slice.call(document.querySelectorAll('.board'));
+    if (!('IntersectionObserver' in window)) { return; }
+    // Nur was zu sehen ist, läuft. So bleibt die Seite auch auf dem Handy flott.
+    seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) { stop(e.target); } else if (!calm.matches && !e.target.hasAttribute('data-aus')) { start(e.target); } }); }, { rootMargin: '150px 0px' });
+    boards.forEach(function (b) {
+      seen.observe(b);
+      ['key', 'boot'].forEach(function (k) {
+        var btn = b.querySelector('.' + k), fire = function (types) {
+          var p = project(b), f = b.querySelector('iframe'), d = f && f.contentDocument, t = d && p[k] && d.querySelector(p[k]);
+          if (!t) { return false; }
+          if (t.querySelector('input[type=radio]')) {   // Auswahl statt Taste: eins weiter
+            if (types.indexOf('click') >= 0) { var r = [].slice.call(t.querySelectorAll('input')); r[(r.findIndex(function (x) { return x.checked; }) + 1) % r.length].click(); }
+            return true;
+          }
+          types.forEach(function (n) { t.dispatchEvent(new f.contentWindow[/^pointer/.test(n) ? 'PointerEvent' : 'MouseEvent'](n, { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, button: 0 })); });
+          return true;
+        };
+        if (!project(b)[k]) { btn.remove(); return; }
+        // Drücken und Loslassen weitergeben, damit auch langes Halten wirkt
+        btn.addEventListener('pointerdown', function (e) { if (e.button) { return; } if (calm.matches) { start(b); } try { btn.setPointerCapture(e.pointerId); } catch (x) {} fire(['pointerdown', 'mousedown']); });
+        btn.addEventListener('pointerup', function () { fire(['pointerup', 'mouseup', 'click']); });
+        btn.addEventListener('pointercancel', function () { fire(['pointercancel', 'pointerleave', 'mouseleave']); });
+        btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        btn.addEventListener('click', function (e) { if (!e.detail) { fire(['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']); } });   // Tastatur
+      });
+      if (calm.matches) { b.addEventListener('click', function () { start(b); }); }
+    });
   }
 
   // Version und Datum stehen im Manifest des Browser-Installers jeder Projektseite (gleiche Adresse, kein fremder Server)
@@ -146,7 +212,7 @@ footer{font-size:14px;color:var(--mute)}
         var d = new Date(r.headers.get('last-modified') || NaN);
         return r.json().then(function (j) { info[p.repo] = { version: String(j.version || '').split(' ')[0], date: isNaN(d) ? null : d }; });
       }).catch(function () {});   // ohne Angabe bleibt die Kachel einfach ohne Version
-    })).then(draw);
+    })).then(draw).then(function () { if (location.hash) { var a = document.getElementById(location.hash.slice(1)); if (a) { a.scrollIntoView(); } } });
   }
 
   sLang.addEventListener('change', function () { root.lang = sLang.value; try { localStorage.setItem(KEY + 'lang', root.lang); } catch (e) {} draw(); });
@@ -155,6 +221,28 @@ footer{font-size:14px;color:var(--mute)}
     if (t === 'auto') { root.removeAttribute('data-theme'); root.style.colorScheme = 'light dark'; } else { root.setAttribute('data-theme', t); root.style.colorScheme = t; }
     try { localStorage.setItem(KEY + 'theme', t); } catch (e) {}
   });
+  var menuBtn = document.getElementById('menuBtn'), nav = document.getElementById('nav'), desk = matchMedia('(min-width:1000px)');
+  function shown() { return desk.matches ? !root.classList.contains('navoff') : root.classList.contains('navopen'); }
+  function sync() {
+    var o = shown();
+    menuBtn.setAttribute('aria-expanded', o); menuBtn.textContent = o && !desk.matches ? '✕' : '☰'; nav.inert = !o;
+  }
+  function setNav(o) {
+    if (desk.matches) { root.classList.toggle('navoff', !o); try { localStorage.setItem(KEY + 'navoff', o ? '0' : '1'); } catch (e) {} } else { root.classList.toggle('navopen', o); }
+    sync();
+  }
+  menuBtn.addEventListener('click', function () { setNav(!shown()); });
+  document.getElementById('shade').addEventListener('click', function () { setNav(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !desk.matches && shown()) { setNav(false); menuBtn.focus(); } });
+  nav.addEventListener('click', function (e) { if (!desk.matches && e.target.closest('a')) { setNav(false); } });
+  desk.addEventListener('change', function () { root.classList.remove('navopen'); sync(); });
+  addEventListener('scroll', function () {
+    var cur = null;
+    [].forEach.call(document.querySelectorAll('.p'), function (a) { if (a.getBoundingClientRect().top < 160) { cur = a.id; } });
+    [].forEach.call(document.querySelectorAll('#navList a'), function (a) { a.classList.toggle('cur', a.getAttribute('href') === '#' + cur); });
+  }, { passive: true });
+  sync();
+
   sTheme.value = root.getAttribute('data-theme') || 'auto';
   if (sTheme.value === 'auto') { root.style.colorScheme = 'light dark'; }
   draw(); load();

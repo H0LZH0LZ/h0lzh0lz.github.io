@@ -8,4 +8,5 @@
 - Akzentfarbe der Übersicht ist Dunkelgrau `#3f4348`, im dunklen Design Hellgrau `#c4c7cc` (Wunsch des Nutzers, gilt). Farbig sind nur die Oberkanten der Projekte, die der Retro-Uhr ist schwarz bzw. weiß.
 - Keine Abrufe von fremden Servern. Version und Datum kommen aus dem Manifest der Projektseiten auf derselben Adresse.
 - `localStorage` teilen sich alle Projektseiten, darum Präfix `uebersicht.`.
-- Bilder sitzen im gezeichneten T-Display-S3 (CSS-Hintergrund von `.p img`), in `docs/img/` liegt nur der Bildschirminhalt. Links öffnen einen neuen Tab.
+- Aufbau (Wunsch des Nutzers): Sprache, Darstellung und alle Projekte mit Version stehen im Seitenmenü, keine zusätzliche Liste oben. Die Einträge springen zur Kachel. Sortiert wird alphabetisch.
+- In jeder Kachel läuft die Demo des Projekts live im gezeichneten T-Display-S3, auch bei der Mini-CPU: ein Rahmen (`iframe`) auf der Anzeige, die gezeichneten Tasten drücken die Knöpfe der Demo (`key`, `boot` in `docs/projekte.js`). `docs/img/` ist das Bild, bis die Demo läuft. Links öffnen einen neuen Tab.
