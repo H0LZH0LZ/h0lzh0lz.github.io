@@ -5,7 +5,7 @@
 //   live, bild, liveZusatz   Seite, Bildschirm darin und Zusatz zur Adresse, wenn es nicht demo/ und #lcd ist
 //   bildEn     es gibt img/<name>-en.png
 //   manifest, demo, demoAnker, pdf, zweig   nur, wenn es vom Üblichen abweicht
-//   werte      Einstellungen, die die Vorschau zu Beginn setzt (/api/config der Demo)
+//   werte      Einstellungen, die die Vorschau zu Beginn setzt (/api/config der Demo), Texte auch als [deutsch, englisch]
 //   wechsel    Vorschau alle 8 s weiterschalten: 'boot' = Taste drücken, sonst CSS-Auswahl eines Auswahlfelds. Pause, wenn jemand selbst drückt
 // Version und Datum holt sich die Seite selbst.
 var PROJEKTE = [
@@ -36,7 +36,7 @@ var PROJEKTE = [
   { repo: 'esp32-mini-cpu', bild: '#screen', key: '#keys .btn:nth-of-type(2)', boot: '#keys .btn', tasten: ['BOOT: Pause oder Schritt.', 'BOOT: pause or step.'],
     getestet: true, name: ['Mini-CPU', 'Mini CPU'],
     text: ['Ein kleiner Prozessor zum Zusehen: Takt, Register, RAM und Rechenwerk, Schritt für Schritt.', 'A small processor to watch: clock, registers, RAM and ALU, step by step.'] },
-  { repo: 'esp32-textdisplay', liveZusatz: '&board=s3&vorschau', boot: '#bootBtn', tasten: ['BOOT dreht die Anzeige.', 'BOOT rotates the display.'],
+  { repo: 'esp32-textdisplay', liveZusatz: '&board=s3&vorschau', werte: { chars: 8, rows: 2, width: 45, thick: 8, fade: 40, text: 'ESP32-S3', text2: ['Dein Text als Laufschrift', 'Your text as a marquee'] }, boot: '#bootBtn', tasten: ['BOOT dreht die Anzeige.', 'BOOT rotates the display.'],
     getestet: true, pdf: ['Anleitung-A4.pdf', 'Anleitung-A4-EN.pdf'], name: 'Textdisplay',
     text: ['Eigener Text als 16-Segment-Anzeige, eingestellt mit dem Handy, ohne App und ohne Internet.', 'Your own text as a 16-segment display, set from your phone, without an app or internet.'] },
 ];

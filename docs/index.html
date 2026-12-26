@@ -168,7 +168,11 @@ footer{font-size:14px;color:var(--mute)}
         'body :has(' + sel + '){transform:none!important;filter:none!important;contain:none!important;overflow:visible!important;backdrop-filter:none!important}';
       d.head.appendChild(c);
       setTimeout(function () { f.classList.add('on'); }, 700);
-      if (p.werte) { f.contentWindow.fetch('/api/config', { method: 'POST', body: new f.contentWindow.URLSearchParams(p.werte) }); }
+      if (p.werte) {
+        var w = new f.contentWindow.URLSearchParams();
+        Object.keys(p.werte).forEach(function (k) { var v = p.werte[k]; w.set(k, Array.isArray(v) ? T(v) : v); });
+        f.contentWindow.fetch('/api/config', { method: 'POST', body: w });
+      }
       if (p.wechsel) { b._t = setInterval(function () { if (!document.hidden && Date.now() > (b._pause || 0)) { next(b, p, f); } }, 8000); }
     };
     b.insertBefore(f, b.querySelector('button'));
