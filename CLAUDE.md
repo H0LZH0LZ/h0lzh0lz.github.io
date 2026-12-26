@@ -10,3 +10,4 @@
 - `localStorage` teilen sich alle Projektseiten, darum Präfix `uebersicht.`.
 - Aufbau (Wunsch des Nutzers): Sprache, Darstellung und alle Projekte mit Version stehen im Seitenmenü, keine zusätzliche Liste oben. Die Einträge springen zur Kachel. Sortiert wird alphabetisch.
 - In jeder Kachel läuft die Demo des Projekts live im gezeichneten T-Display-S3, auch bei der Mini-CPU: ein Rahmen (`iframe`) auf der Anzeige, die gezeichneten Tasten drücken die Knöpfe der Demo (`key`, `boot` in `docs/projekte.js`). `docs/img/` ist das Bild, bis die Demo läuft. Links öffnen einen neuen Tab.
+- Ruhige Anzeigen schalten auf der Übersicht von selbst weiter (`wechsel`, Wunsch des Nutzers): Retro-Uhr mit Sekunden durch alle Stile, Claude-Nutzung durch ihre Beispiele. Demos mit gespeicherten Einstellungen bekommen `&vorschau`, damit immer der Auslieferungszustand zu sehen ist.

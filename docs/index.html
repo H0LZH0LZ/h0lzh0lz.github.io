@@ -169,10 +169,29 @@ footer{font-size:14px;color:var(--mute)}
         'body :has(' + sel + '){transform:none!important;filter:none!important;contain:none!important;overflow:visible!important;backdrop-filter:none!important}';
       d.head.appendChild(c);
       setTimeout(function () { f.classList.add('on'); }, 700);
+      if (p.werte) { f.contentWindow.fetch('/api/config', { method: 'POST', body: new f.contentWindow.URLSearchParams(p.werte) }); }
+      if (p.wechsel) { b._t = setInterval(function () { if (!document.hidden && Date.now() > (b._pause || 0)) { next(b, p, f); } }, 8000); }
     };
     b.insertBefore(f, b.querySelector('button'));
   }
-  function stop(b) { var f = b.querySelector('iframe'); if (f) { f.remove(); } }
+  // Vorschau weiterschalten, damit auch ruhige Anzeigen zeigen, was sie können
+  function next(b, p, f) {
+    if (p.wechsel === 'boot') { press(b, 'boot', ['pointerdown', 'pointerup']); return; }
+    var s = f.contentDocument.querySelector(p.wechsel);
+    if (s) { s.selectedIndex = (s.selectedIndex + 1) % s.options.length; s.dispatchEvent(new f.contentWindow.Event('change', { bubbles: true })); }
+  }
+  // Knopf der Demo drücken
+  function press(b, k, types) {
+    var p = project(b), f = b.querySelector('iframe'), d = f && f.contentDocument, t = d && p[k] && d.querySelector(p[k]);
+    if (!t) { return false; }
+    if (t.querySelector('input[type=radio]')) {   // Auswahl statt Taste: eins weiter
+      if (types.indexOf('click') >= 0) { var r = [].slice.call(t.querySelectorAll('input')); r[(r.findIndex(function (x) { return x.checked; }) + 1) % r.length].click(); }
+      return true;
+    }
+    types.forEach(function (n) { t.dispatchEvent(new f.contentWindow[/^pointer/.test(n) ? 'PointerEvent' : 'MouseEvent'](n, { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, button: 0 })); });
+    return true;
+  }
+  function stop(b) { clearInterval(b._t); var f = b.querySelector('iframe'); if (f) { f.remove(); } }
   function watch() {
     if (seen) { seen.disconnect(); }
     var boards = [].slice.call(document.querySelectorAll('.board'));
@@ -182,16 +201,7 @@ footer{font-size:14px;color:var(--mute)}
     boards.forEach(function (b) {
       seen.observe(b);
       ['key', 'boot'].forEach(function (k) {
-        var btn = b.querySelector('.' + k), fire = function (types) {
-          var p = project(b), f = b.querySelector('iframe'), d = f && f.contentDocument, t = d && p[k] && d.querySelector(p[k]);
-          if (!t) { return false; }
-          if (t.querySelector('input[type=radio]')) {   // Auswahl statt Taste: eins weiter
-            if (types.indexOf('click') >= 0) { var r = [].slice.call(t.querySelectorAll('input')); r[(r.findIndex(function (x) { return x.checked; }) + 1) % r.length].click(); }
-            return true;
-          }
-          types.forEach(function (n) { t.dispatchEvent(new f.contentWindow[/^pointer/.test(n) ? 'PointerEvent' : 'MouseEvent'](n, { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, button: 0 })); });
-          return true;
-        };
+        var btn = b.querySelector('.' + k), fire = function (types) { b._pause = Date.now() + 30000; return press(b, k, types); };
         if (!project(b)[k]) { btn.remove(); return; }
         // Drücken und Loslassen weitergeben, damit auch langes Halten wirkt
         btn.addEventListener('pointerdown', function (e) { if (e.button) { return; } if (calm.matches) { start(b); } try { btn.setPointerCapture(e.pointerId); } catch (x) {} fire(['pointerdown', 'mousedown']); });
