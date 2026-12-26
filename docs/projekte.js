@@ -1,10 +1,11 @@
 // Projekte der Übersicht, in dieser Reihenfolge. Texte: [deutsch, englisch].
+//   farbe      Oberkante der Kachel; var(--fg) = schwarz im hellen, weiß im dunklen Design
 //   getestet   nur true, wenn der Nutzer den Test am Board bestätigt hat
 //   bildEn     es gibt img/<name>-en.png
 //   manifest, demo, demoAnker, pdf, zweig   nur, wenn es vom Üblichen abweicht
 // Version und Datum holt sich die Seite selbst.
 var PROJEKTE = [
-  { repo: 'esp32-retro-clock', farbe: '#0b8f88', getestet: false, name: ['Retro-Uhr', 'Retro Clock'],
+  { repo: 'esp32-retro-clock', farbe: 'var(--fg)', getestet: false, name: ['Retro-Uhr', 'Retro Clock'],
     text: ['Eine Uhr, sechs alte Anzeigetechniken: Klappen, Nixie, VFD, LED, LCD und Punktmatrix.', 'One clock, six vintage display technologies: split-flap, Nixie, VFD, LED, LCD and dot matrix.'] },
   { repo: 'esp32-mvv-abfahrt', farbe: '#2f5fd0', getestet: false, bildEn: true, name: ['MVV-Abfahrtstafel', 'MVV Departure Board'],
     text: ['Die nächsten Abfahrten deiner Haltestelle im Münchner Verkehrsverbund, in Echtzeit. Kein offizielles Angebot von MVV oder MVG.', 'The next departures from your stop in the Munich transport network, in real time. Not an official service of MVV or MVG.'] },
