@@ -36,7 +36,7 @@ var PROJEKTE = [
   { repo: 'esp32-mini-cpu', bild: '#screen', key: '#keys .btn:nth-of-type(2)', boot: '#keys .btn', tasten: ['BOOT: Pause oder Schritt.', 'BOOT: pause or step.'],
     getestet: true, name: ['Mini-CPU', 'Mini CPU'],
     text: ['Ein kleiner Prozessor zum Zusehen: Takt, Register, RAM und Rechenwerk, Schritt für Schritt.', 'A small processor to watch: clock, registers, RAM and ALU, step by step.'] },
-  { repo: 'esp32-textdisplay', liveZusatz: '&board=s3&vorschau', werte: { chars: 8, rows: 2, width: 45, thick: 8, fade: 40, text: 'ESP32-S3', text2: ['Dein Text als Laufschrift', 'Your text as a marquee'] }, boot: '#bootBtn', tasten: ['BOOT dreht die Anzeige.', 'BOOT rotates the display.'],
+  { repo: 'esp32-textdisplay', liveZusatz: '&board=s3&vorschau', werte: { chars: 8, width: 42, thick: 8, fade: 40, text: ['Dein Text als Laufschrift', 'Your text as a marquee'] }, boot: '#bootBtn', tasten: ['BOOT dreht die Anzeige.', 'BOOT rotates the display.'],
     getestet: true, pdf: ['Anleitung-A4.pdf', 'Anleitung-A4-EN.pdf'], name: 'Textdisplay',
     text: ['Eigener Text als 16-Segment-Anzeige, eingestellt mit dem Handy, ohne App und ohne Internet.', 'Your own text as a 16-segment display, set from your phone, without an app or internet.'] },
 ];
