@@ -58,6 +58,22 @@ main{max-width:1160px;margin:0 auto;padding:20px 16px 32px}
 .links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;text-align:center;font-size:15px;font-weight:600;color:var(--fg);text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad)}
 .links a:hover{background:var(--hov)}
 .links a.main{color:var(--accfg);background:var(--acc);border-color:var(--acc)}.links a.main:hover{background:var(--acc);opacity:.85}
+.all{margin:20px 0 0;padding:16px 20px 8px;background:var(--card);border:1px solid var(--line);border-radius:var(--rad)}
+.all h2{margin:0 0 8px;font-size:18px}
+.all table{width:100%;border-collapse:collapse;font-size:15px}
+.all th{padding:6px 12px 6px 0;text-align:left;font-size:13px;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line)}
+.all td{padding:4px 12px 4px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.all tr:last-child td{border-bottom:0}
+.all td:first-child{font-weight:700;white-space:normal}
+.all td a{display:inline-flex;align-items:center;min-height:36px}
+.all td:first-child a{color:inherit;text-decoration:none}.all td:first-child a:hover{text-decoration:underline}
+.all .dot{display:inline-block;flex:none;width:10px;height:10px;margin-right:10px;border-radius:2px;background:var(--c)}
+.all .chip{font-size:13px}
+.all .lk a{margin-right:14px}
+@media (max-width:860px){.all{padding:14px 16px 4px}.all thead{display:none}.all table,.all tbody{display:block}
+ .all tr{display:grid;grid-template-columns:1fr auto auto;gap:0 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.all tr:last-child{border-bottom:0}
+ .all td{padding:0;border:0}.all td.dt{display:none}.all td.lk{grid-column:1/-1}.all .lk a{min-height:44px;margin-right:18px}.all td:nth-child(3){order:0}.all td:first-child{order:0}.all td:nth-child(2){order:1;min-width:48px;text-align:right}.all td.lk{order:2}}
+.p.ohne .pic{background:#0c0c0e}.p.ohne img{width:74%;margin:0 auto;padding:0;background:none}
 footer{font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -72,6 +88,10 @@ footer{font-size:14px;color:var(--mute)}
   <h2><span data-l="de">Kleine Displays, die etwas können</span><span data-l="en">Small displays that do something useful</span></h2>
   <p data-l="de">Alle Projekte laufen auf dem <a href="https://github.com/Xinyuan-LilyGO/T-Display-S3" target="_blank" rel="noopener">LILYGO T-Display-S3</a>, einem ESP32 mit 1,9-Zoll-Display. Jede Demo läuft im Browser, ohne Board. Die Firmware spielst du auf der jeweiligen Projektseite mit Chrome oder Edge am PC auf, oder du baust sie mit Arduino IDE oder PlatformIO selbst.</p>
   <p data-l="en">All projects run on the <a href="https://github.com/Xinyuan-LilyGO/T-Display-S3" target="_blank" rel="noopener">LILYGO T-Display-S3</a>, an ESP32 with a 1.9-inch display. Every demo runs in the browser, no board needed. Install the firmware from the project page with Chrome or Edge on a PC, or build it yourself with the Arduino IDE or PlatformIO.</p>
+ </section>
+ <section class="all" aria-labelledby="allH">
+  <h2 id="allH"><span data-l="de">Alle Projekte auf einen Blick</span><span data-l="en">All projects at a glance</span></h2>
+  <div id="table"></div>
  </section>
  <div id="list"></div>
  <noscript><p>Bitte JavaScript einschalten. / Please enable JavaScript.</p></noscript>
@@ -92,10 +112,18 @@ footer{font-size:14px;color:var(--mute)}
 
   function draw() {
     var q = '?lang=' + root.lang;
+    document.getElementById('table').innerHTML = '<table><thead><tr>' + [['Projekt', 'Project'], 'Version', ['Teststand', 'Test status'], ['Veröffentlicht', 'Published'], 'Links'].map(function (h) { return '<th>' + T(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      PROJEKTE.map(function (p) {
+        var base = '/' + p.repo + '/', i = info[p.repo] || {}, pdf = p.pdf || ['Schnellstart.pdf', 'Quick-start.pdf'];
+        return '<tr style="--c:' + p.farbe + '"><td><a href="' + base + q + '" target="_blank" rel="noopener"><span class="dot"></span>' + esc(T(p.name)) + '</a></td>' +
+          '<td>' + (i.version ? esc(i.version) : '–') + '</td><td><span class="chip ' + (p.getestet ? 'ok' : 'open') + '">' + (p.getestet ? T(['getestet', 'tested']) : T(['offen', 'open'])) + '</span></td>' +
+          '<td class="dt">' + (i.date ? i.date.toLocaleDateString(en() ? 'en-GB' : 'de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '–') + '</td>' +
+          '<td class="lk">' + link(base + (p.demo === undefined ? 'demo/' : p.demo) + q + (p.demoAnker || ''), 'Demo', '', true) + link(base + T(pdf), T(['Schnellstart', 'Quick start']), '', true) + link('https://github.com/H0LZH0LZ/' + p.repo + (en() ? '/blob/' + (p.zweig || 'main') + '/README.en.md' : ''), 'GitHub', '', true) + '</td></tr>';
+      }).join('') + '</tbody></table>';
     list.innerHTML = PROJEKTE.map(function (p) {
       var base = '/' + p.repo + '/', i = info[p.repo] || {}, pdf = p.pdf || ['Schnellstart.pdf', 'Quick-start.pdf'];
       var img = 'img/' + p.repo.replace('esp32-', '') + (en() && p.bildEn ? '-en' : '') + '.png';
-      return '<article class="p" id="' + p.repo + '" style="--c:' + p.farbe + '">' +
+      return '<article class="p' + (p.ohneBoard ? ' ohne' : '') + '" id="' + p.repo + '" style="--c:' + p.farbe + '">' +
         '<a class="pic" href="' + base + q + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="' + img + '" width="640" height="340" alt="" loading="lazy"></a>' +
         '<div class="in"><h3>' + link(base + q, esc(T(p.name)), '', true) + (i.version ? '<span class="ver">v' + esc(i.version) + '</span>' : '') + '</h3>' +
         '<p class="txt">' + esc(T(p.text)) + '</p>' +

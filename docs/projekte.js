@@ -1,6 +1,7 @@
 // Projekte der Übersicht, in dieser Reihenfolge. Texte: [deutsch, englisch].
 //   farbe      Oberkante der Kachel; var(--fg) = schwarz im hellen, weiß im dunklen Design
 //   getestet   nur true, wenn der Nutzer den Test am Board bestätigt hat
+//   ohneBoard  Bild nicht im T-Display-S3 zeigen (läuft auf mehreren Boards)
 //   bildEn     es gibt img/<name>-en.png
 //   manifest, demo, demoAnker, pdf, zweig   nur, wenn es vom Üblichen abweicht
 // Version und Datum holt sich die Seite selbst.
@@ -21,7 +22,7 @@ var PROJEKTE = [
     text: ['Flugzeuge über dir, live auf einem kleinen Radar, mit Route und Flugdaten.', 'Aircraft above you, live on a small radar, with route and flight data.'] },
   { repo: 'esp32-oszi-clock', farbe: '#0a7d44', getestet: true, manifest: 'firmware/manifest.json', name: ['Oszi-Uhr', 'Oscilloscope Clock'],
     text: ['Eine analoge Uhr, gezeichnet auf einem echten Oszilloskop. Auch als kleine Display-Uhr für das T-Display-S3.', 'An analogue clock drawn on a real oscilloscope. Also available as a small display clock for the T-Display-S3.'] },
-  { repo: 'esp32-mini-cpu', farbe: '#7a7f87', getestet: true, demo: '', demoAnker: '#projekt-h', name: ['Mini-CPU', 'Mini CPU'],
+  { repo: 'esp32-mini-cpu', ohneBoard: true, farbe: '#7a7f87', getestet: true, demo: '', demoAnker: '#projekt-h', name: ['Mini-CPU', 'Mini CPU'],
     text: ['Ein kleiner Prozessor zum Zusehen: Takt, Register, RAM und Rechenwerk, Schritt für Schritt.', 'A small processor to watch: clock, registers, RAM and ALU, step by step.'] },
   { repo: 'esp32-textdisplay', farbe: '#c4452e', getestet: true, pdf: ['Anleitung-A4.pdf', 'Anleitung-A4-EN.pdf'], name: 'Textdisplay',
     text: ['Eigener Text als 16-Segment-Anzeige, eingestellt mit dem Handy, ohne App und ohne Internet.', 'Your own text as a 16-segment display, set from your phone, without an app or internet.'] },
