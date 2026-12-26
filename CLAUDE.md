@@ -1,0 +1,9 @@
+# CLAUDE.md – h0lzh0lz.github.io
+
+Öffentliche Übersicht aller ESP32-Projekte. Aufbau siehe [`README.md`](README.md).
+
+- Antworte auf Deutsch und eher knapp. Commit-Texte auf Deutsch, Seite immer in Deutsch und Englisch.
+- Projekte stehen in `projekte.js`. `getestet: true` nur setzen, wenn der Nutzer den Test am Board bestätigt hat.
+- **Nicht aufnehmen** (Wunsch des Nutzers): Klimaknopf, Joysticks, Logik-Atlas. Auch keine Angaben zu Chats, die Seite ist öffentlich.
+- Keine Abrufe von fremden Servern. Version und Datum kommen aus dem Manifest der Projektseiten auf derselben Adresse.
+- `localStorage` teilen sich alle Projektseiten, darum Präfix `uebersicht.`.

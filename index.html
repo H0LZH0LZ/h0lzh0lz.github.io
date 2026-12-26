@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ESP32-Projekte</title>
+<meta name="description" content="Übersicht meiner ESP32-Projekte für das LILYGO T-Display-S3: Demo im Browser, Installation, Anleitungen und Quellcode.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123'/%3E%3Crect x='5' y='9' width='22' height='14' rx='2' fill='%234cc2ff'/%3E%3C/svg%3E">
+<script>
+/* Sprache und Darstellung vor dem ersten Zeichnen setzen. Alle Seiten hier teilen sich einen localStorage, darum das Präfix. */
+var KEY = 'uebersicht.';
+(function () {
+  var d = document.documentElement, t = null, l = null;
+  try { t = localStorage.getItem(KEY + 'theme'); l = localStorage.getItem(KEY + 'lang'); } catch (e) {}
+  if (t === 'light' || t === 'dark') { d.setAttribute('data-theme', t); d.style.colorScheme = t; }
+  var m = /[?&]lang=(de|en)(&|$)/.exec(location.search);
+  if (m) { l = m[1]; }
+  d.lang = l === 'de' || l === 'en' ? l : /^de/i.test(navigator.language || '') ? 'de' : 'en';
+})();
+</script>
+<style>
+@font-face{font-family:'Raleway';src:url(font.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--rad:4px;--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#0067a8;--accfg:#fff;
+ --ok:#1e7e34;--okbg:#e5f2e8;--warn:#a33a06;--warnbg:#fbece4;--sat:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#4cc2ff;--accfg:#000;
+ --ok:#30d158;--okbg:rgba(48,209,88,.14);--warn:#ff9f0a;--warnbg:rgba(255,159,10,.14)}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#4cc2ff;--accfg:#000;
+ --ok:#30d158;--okbg:rgba(48,209,88,.14);--warn:#ff9f0a;--warnbg:rgba(255,159,10,.14)}
+*{box-sizing:border-box}
+html{background:var(--card);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:400 16px/1.45 'Raleway',system-ui,sans-serif;font-variant-numeric:lining-nums}
+a{color:var(--acc)}
+html[lang="de"] [data-l="en"],html[lang="en"] [data-l="de"]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;padding-top:var(--sat);background:var(--card);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:8px;max-width:1160px;min-height:64px;margin:0 auto;padding:0 16px}
+h1{flex:1;min-width:0;margin:0;font-size:18px;font-weight:700}
+select{min-height:44px;max-width:38vw;padding:0 8px;font:inherit;font-size:16px;color:var(--fg);background:var(--card2);border:1px solid var(--line);border-radius:var(--rad)}
+main{max-width:1160px;margin:0 auto;padding:20px 16px 32px}
+.intro{padding:20px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:var(--rad)}
+.intro h2{margin:0 0 8px;font-size:24px;line-height:1.2;text-wrap:balance}
+.intro p{max-width:70ch;margin:8px 0 0}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin:20px 0}
+.p{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:var(--rad);overflow:hidden}
+.p .pic{display:block;padding:10px;background:#0c0c0e}
+.p img{display:block;width:100%;height:auto;aspect-ratio:640/340;border-radius:2px}
+.p .in{display:flex;flex:1;flex-direction:column;padding:14px 16px 16px}
+.p h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font-size:19px;line-height:1.25}
+.p h3 a{color:inherit;text-decoration:none}.p h3 a:hover{text-decoration:underline}
+.ver{padding:1px 8px;border-radius:var(--rad);background:var(--card2);border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.p .txt{flex:1;margin:8px 0 12px;font-size:15px}
+.st{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 12px;font-size:13px;color:var(--mute)}
+.chip{padding:3px 9px;border-radius:99px;font-weight:600}
+.ok{color:var(--ok);background:var(--okbg)}.open{color:var(--warn);background:var(--warnbg)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;text-align:center;font-size:15px;font-weight:600;color:var(--fg);text-decoration:none;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad)}
+.links a:hover{background:var(--hov)}
+.links a.main{color:var(--accfg);background:var(--acc);border-color:var(--acc)}.links a.main:hover{filter:brightness(1.1)}
+footer{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <h1><span data-l="de">ESP32-Projekte</span><span data-l="en">ESP32 projects</span></h1>
+ <select id="sLang" aria-label="Sprache / Language"><option value="de">Deutsch</option><option value="en">English</option></select>
+ <select id="sTheme" aria-label="Darstellung / Appearance"><option value="auto">Auto</option><option value="light">Hell</option><option value="dark">Dunkel</option></select>
+</div></header>
+<main>
+ <section class="intro">
+  <h2><span data-l="de">Kleine Displays, die etwas können</span><span data-l="en">Small displays that do something useful</span></h2>
+  <p data-l="de">Alle Projekte laufen auf dem <a href="https://github.com/Xinyuan-LilyGO/T-Display-S3" target="_blank" rel="noopener">LILYGO T-Display-S3</a>, einem ESP32 mit 1,9-Zoll-Display. Jede Demo läuft im Browser, ohne Board. Die Firmware spielst du auf der jeweiligen Projektseite mit Chrome oder Edge am PC auf, oder du baust sie mit Arduino IDE oder PlatformIO selbst.</p>
+  <p data-l="en">All projects run on the <a href="https://github.com/Xinyuan-LilyGO/T-Display-S3" target="_blank" rel="noopener">LILYGO T-Display-S3</a>, an ESP32 with a 1.9-inch display. Every demo runs in the browser, no board needed. Install the firmware from the project page with Chrome or Edge on a PC, or build it yourself with the Arduino IDE or PlatformIO.</p>
+ </section>
+ <div id="list"></div>
+ <noscript><p>Bitte JavaScript einschalten. / Please enable JavaScript.</p></noscript>
+ <footer>
+  <p data-l="de">Private Projekte, © 2026 Christian Holz. Lizenzen und Herkunft stehen auf jeder Projektseite. Version und Datum kommen direkt von den Projektseiten. Schrift: <a href="font-OFL.txt">Raleway (SIL OFL 1.1)</a>. <a href="https://github.com/H0LZH0LZ" target="_blank" rel="noopener">GitHub</a></p>
+  <p data-l="en">Private projects, © 2026 Christian Holz. Licences and origins are on each project page. Version and date come straight from the project pages. Font: <a href="font-OFL.txt">Raleway (SIL OFL 1.1)</a>. <a href="https://github.com/H0LZH0LZ" target="_blank" rel="noopener">GitHub</a></p>
+ </footer>
+</main>
+<script src="projekte.js"></script>
+<script>
+(function () {
+  var root = document.documentElement, list = document.getElementById('list'), info = {};
+  var sLang = document.getElementById('sLang'), sTheme = document.getElementById('sTheme');
+  function en() { return root.lang === 'en'; }
+  function T(a) { return typeof a === 'string' ? a : a[en() ? 1 : 0]; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function link(href, text, cls, ext) { return '<a href="' + esc(href) + '"' + (cls ? ' class="' + cls + '"' : '') + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + text + '</a>'; }
+
+  function draw() {
+    var q = '?lang=' + root.lang;
+    list.innerHTML = PROJEKTE.map(function (p) {
+      var base = '/' + p.repo + '/', i = info[p.repo] || {}, pdf = p.pdf || ['Schnellstart.pdf', 'Quick-start.pdf'];
+      var img = 'img/' + p.repo.replace('esp32-', '') + (en() && p.bildEn ? '-en' : '') + '.png';
+      return '<article class="p" id="' + p.repo + '" style="--c:' + p.farbe + '">' +
+        '<a class="pic" href="' + base + q + '" tabindex="-1" aria-hidden="true"><img src="' + img + '" width="640" height="340" alt="" loading="lazy"></a>' +
+        '<div class="in"><h3>' + link(base + q, esc(T(p.name))) + (i.version ? '<span class="ver">v' + esc(i.version) + '</span>' : '') + '</h3>' +
+        '<p class="txt">' + esc(T(p.text)) + '</p>' +
+        '<p class="st"><span class="chip ' + (p.getestet ? 'ok' : 'open') + '">' + (p.getestet ? T(['am Board getestet', 'tested on the board']) : T(['noch nicht am Board getestet', 'not yet tested on the board'])) + '</span>' +
+        (i.date ? '<span>' + T(['veröffentlicht am ', 'published ']) + i.date.toLocaleDateString(en() ? 'en-GB' : 'de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '</span>' : '') + '</p>' +
+        '<div class="links">' + link(base + (p.demo === undefined ? 'demo/' : p.demo) + q + (p.demoAnker || ''), 'Demo', 'main') + link(base + q, T(['Projektseite', 'Project page'])) +
+        link(base + T(pdf), T(['Schnellstart (PDF)', 'Quick start (PDF)']), '', true) + link('https://github.com/H0LZH0LZ/' + p.repo + (en() ? '/blob/' + (p.zweig || 'main') + '/README.en.md' : ''), 'GitHub', '', true) +
+        '</div></div></article>';
+    }).join('');
+    document.title = T(['ESP32-Projekte', 'ESP32 projects']);
+    sLang.value = root.lang;
+    [['Automatisch', 'Automatic'], ['Hell', 'Light'], ['Dunkel', 'Dark']].forEach(function (t, k) { sTheme.options[k].text = T(t); });
+  }
+
+  // Version und Datum stehen im Manifest des Browser-Installers jeder Projektseite (gleiche Adresse, kein fremder Server)
+  function load() {
+    return Promise.all(PROJEKTE.map(function (p) {
+      return fetch('/' + p.repo + '/' + (p.manifest || 'manifest.json'), { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) { throw 0; }
+        var d = new Date(r.headers.get('last-modified') || NaN);
+        return r.json().then(function (j) { info[p.repo] = { version: String(j.version || '').split(' ')[0], date: isNaN(d) ? null : d }; });
+      }).catch(function () {});   // ohne Angabe bleibt die Kachel einfach ohne Version
+    })).then(draw);
+  }
+
+  sLang.addEventListener('change', function () { root.lang = sLang.value; try { localStorage.setItem(KEY + 'lang', root.lang); } catch (e) {} draw(); });
+  sTheme.addEventListener('change', function () {
+    var t = sTheme.value;
+    if (t === 'auto') { root.removeAttribute('data-theme'); root.style.colorScheme = 'light dark'; } else { root.setAttribute('data-theme', t); root.style.colorScheme = t; }
+    try { localStorage.setItem(KEY + 'theme', t); } catch (e) {}
+  });
+  sTheme.value = root.getAttribute('data-theme') || 'auto';
+  if (sTheme.value === 'auto') { root.style.colorScheme = 'light dark'; }
+  draw(); load();
+})();
+</script>
+</body>
+</html>
