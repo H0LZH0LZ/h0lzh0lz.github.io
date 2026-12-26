@@ -8,3 +8,4 @@
 - Akzentfarbe der Übersicht ist Dunkelgrau (`#3f4348`, dunkles Design `#c4c7cc`), Wunsch des Nutzers. Farbig sind nur die Oberkanten der Projekte.
 - Keine Abrufe von fremden Servern. Version und Datum kommen aus dem Manifest der Projektseiten auf derselben Adresse.
 - `localStorage` teilen sich alle Projektseiten, darum Präfix `uebersicht.`.
+- Bilder sitzen im gezeichneten T-Display-S3 (CSS-Hintergrund von `.p img`), in `docs/img/` liegt nur der Bildschirminhalt. Links öffnen einen neuen Tab.
