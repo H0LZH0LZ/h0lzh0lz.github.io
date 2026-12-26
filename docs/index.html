@@ -141,7 +141,7 @@ footer{font-size:14px;color:var(--mute)}
         '<p class="txt">' + esc(T(p.text)) + '</p>' +
         '<p class="st"><span class="chip ' + (p.getestet ? 'ok' : 'open') + '">' + (p.getestet ? T(['am Board getestet', 'tested on the board']) : T(['noch nicht am Board getestet', 'not yet tested on the board'])) + '</span>' +
         (i.date ? '<span>' + T(['veröffentlicht am ', 'published ']) + i.date.toLocaleDateString(en() ? 'en-GB' : 'de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '</span>' : '') + '</p>' +
-        '<div class="links">' + link(base + (p.demo === undefined ? 'demo/' : p.demo) + q + (p.demoAnker || ''), 'Demo', 'main', true) + link(base + q, T(['Projektseite', 'Project page']), '', true) +
+        '<div class="links">' + link(base + q, T(['Projektseite', 'Project page']), 'main', true) + link(base + (p.demo === undefined ? 'demo/' : p.demo) + q + (p.demoAnker || ''), 'Demo', '', true) +
         link(base + T(pdf), T(['Schnellstart (PDF)', 'Quick start (PDF)']), '', true) + link('https://github.com/H0LZH0LZ/' + p.repo + (en() ? '/blob/' + (p.zweig || 'main') + '/README.en.md' : ''), 'GitHub', '', true) +
         '</div></div></article>';
     }).join('');
