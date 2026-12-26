@@ -21,7 +21,7 @@ var PROJEKTE = [
   { repo: 'esp32-satellite-tracker', key: '#key', boot: '#boot', tasten: ['BOOT wechselt den Satelliten, KEY die Ansicht.', 'BOOT changes the satellite, KEY the view.'],
     getestet: false, bildEn: true, name: ['Satelliten-Tracker', 'Satellite Tracker'],
     text: ['Zeigt, wo ISS und andere Satelliten stehen, wann der nächste Überflug kommt und ob man ihn sieht.', 'Shows where the ISS and other satellites are, when the next pass is due and whether you can see it.'] },
-  { repo: 'esp32-claude-usage', wechsel: '#sceneSel', key: '#kKey', boot: '#kBoot', tasten: ['Beispiele im Wechsel. BOOT: verbraucht oder übrig, KEY: Helligkeit.', 'Alternating examples. BOOT: used or left, KEY: brightness.'],
+  { repo: 'esp32-claude-usage', wechsel: '#sceneSel', key: '#kKey', boot: '#kBoot', tasten: ['Beispiele im Wechsel. BOOT: WLAN-Info, KEY: Helligkeit.', 'Alternating examples. BOOT: Wi-Fi info, KEY: brightness.'],
     getestet: false, bildEn: true, name: ['Claude-Nutzungsanzeige', 'Claude Usage Display'],
     text: ['Zeigt, wie viel von den Limits deines Claude-Abos verbraucht ist und wann sie zurückgesetzt werden. Kein Produkt von Anthropic.', 'Shows how much of your Claude plan limits is used and when they reset. Not a product of Anthropic.'] },
   { repo: 'esp32-DigitalRain-Matrix', key: '#pauseBtn', boot: '#rotation', tasten: ['BOOT dreht das Bild, KEY hält den Regen an.', 'BOOT rotates the picture, KEY pauses the rain.'],
