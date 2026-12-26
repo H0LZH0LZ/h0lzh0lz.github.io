@@ -6,7 +6,6 @@
 //   bildEn     es gibt img/<name>-en.png
 //   manifest, demo, demoAnker, pdf, zweig   nur, wenn es vom Üblichen abweicht
 //   werte      Einstellungen, die die Vorschau zu Beginn setzt (/api/config der Demo), Texte auch als [deutsch, englisch]
-//   wechsel    Vorschau alle 8 s weiterschalten: 'boot' = Taste drücken, sonst CSS-Auswahl eines Auswahlfelds. Pause, wenn jemand selbst drückt
 // Version und Datum holt sich die Seite selbst.
 var PROJEKTE = [
   { repo: 'esp32-retro-clock', werte: { seconds: 1 }, key: '#kKey', boot: '#kBoot', tasten: ['BOOT wechselt den Stil, KEY zeigt das Datum.', 'BOOT changes the style, KEY shows the date.'],
@@ -21,13 +20,13 @@ var PROJEKTE = [
   { repo: 'esp32-satellite-tracker', key: '#key', boot: '#boot', tasten: ['BOOT wechselt den Satelliten, KEY die Ansicht.', 'BOOT changes the satellite, KEY the view.'],
     getestet: false, bildEn: true, name: ['Satelliten-Tracker', 'Satellite Tracker'],
     text: ['Zeigt, wo ISS und andere Satelliten stehen, wann der nächste Überflug kommt und ob man ihn sieht.', 'Shows where the ISS and other satellites are, when the next pass is due and whether you can see it.'] },
-  { repo: 'esp32-claude-usage', wechsel: '#sceneSel', key: '#kKey', boot: '#kBoot', tasten: ['Beispiele im Wechsel. BOOT: WLAN-Info, KEY: Helligkeit.', 'Alternating examples. BOOT: Wi-Fi info, KEY: brightness.'],
+  { repo: 'esp32-claude-usage', key: '#kKey', boot: '#kBoot', tasten: ['BOOT: WLAN-Info, KEY: Helligkeit.', 'BOOT: Wi-Fi info, KEY: brightness.'],
     getestet: false, bildEn: true, name: ['Claude-Nutzungsanzeige', 'Claude Usage Display'],
     text: ['Zeigt, wie viel von den Limits deines Claude-Abos verbraucht ist und wann sie zurückgesetzt werden. Kein Produkt von Anthropic.', 'Shows how much of your Claude plan limits is used and when they reset. Not a product of Anthropic.'] },
   { repo: 'esp32-DigitalRain-Matrix', key: '#pauseBtn', boot: '#rotation', tasten: ['BOOT dreht das Bild, KEY hält den Regen an.', 'BOOT rotates the picture, KEY pauses the rain.'],
     getestet: false, bildEn: true, manifest: 'firmware/manifest.json', name: ['Formelregen', 'Formula Rain'],
     text: ['Matrix-Regen aus 124 echten Formeln der Elektrotechnik, vom Ohmschen Gesetz bis Maxwell.', 'Matrix rain made of 124 real electrical engineering formulas, from Ohm’s law to Maxwell.'] },
-  { repo: 'esp32-air-traffic-monitor', liveZusatz: '&vorschau', key: '#dKey', boot: '#dBoot', tasten: ['BOOT oder Antippen wählt ein Flugzeug, KEY die Reichweite.', 'BOOT or a tap selects an aircraft, KEY changes the range.'],
+  { repo: 'esp32-air-traffic-monitor', liveZusatz: '&vorschau', werte: { cycle: 0 }, key: '#dKey', boot: '#dBoot', tasten: ['BOOT oder Antippen wählt ein Flugzeug, KEY die Reichweite.', 'BOOT or a tap selects an aircraft, KEY changes the range.'],
     getestet: true, bildEn: true, manifest: 'firmware/manifest.json', name: 'Air Traffic Monitor',
     text: ['Flugzeuge über dir, live auf einem kleinen Radar, mit Route und Flugdaten.', 'Aircraft above you, live on a small radar, with route and flight data.'] },
   { repo: 'esp32-oszi-clock', live: 'display/', key: '#kKey', boot: '#kBoot', tasten: ['BOOT wechselt die Farbe, KEY die Ansicht. Halten: drehen, Zifferblatt.', 'BOOT changes the colour, KEY the view. Hold: rotate, dial.'],
