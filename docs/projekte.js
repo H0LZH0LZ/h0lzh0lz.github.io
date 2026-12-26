@@ -9,9 +9,9 @@
 //   wechsel    Vorschau alle 8 s weiterschalten: 'boot' = Taste drücken, sonst CSS-Auswahl eines Auswahlfelds. Pause, wenn jemand selbst drückt
 // Version und Datum holt sich die Seite selbst.
 var PROJEKTE = [
-  { repo: 'esp32-retro-clock', werte: { seconds: 1 }, wechsel: 'boot', key: '#kKey', boot: '#kBoot', tasten: ['Die sechs Stile wechseln von selbst, BOOT schaltet weiter, KEY zeigt das Datum.', 'The six styles change by themselves, BOOT goes to the next, KEY shows the date.'],
+  { repo: 'esp32-retro-clock', werte: { seconds: 1 }, wechsel: 'boot', key: '#kKey', boot: '#kBoot', tasten: ['Die sieben Stile wechseln von selbst, BOOT schaltet weiter, KEY zeigt das Datum.', 'The seven styles change by themselves, BOOT goes to the next, KEY shows the date.'],
     getestet: false, name: ['Retro-Uhr', 'Retro Clock'],
-    text: ['Eine Uhr, sechs alte Anzeigetechniken: Klappen, Nixie, VFD, LED, LCD und Punktmatrix.', 'One clock, six vintage display technologies: split-flap, Nixie, VFD, LED, LCD and dot matrix.'] },
+    text: ['Eine Uhr, sieben Anzeigen von früher: Klappen, Nixie, VFD, LED, LCD, Punktmatrix und Wortuhr.', 'One clock, seven displays from the past: split-flap, Nixie, VFD, LED, LCD, dot matrix and word clock.'] },
   { repo: 'esp32-mvv-abfahrt', key: '[data-k=key]', boot: '[data-k=boot]', tasten: ['BOOT wechselt die Haltestelle, KEY filtert.', 'BOOT changes the stop, KEY filters.'],
     getestet: false, bildEn: true, name: ['MVV-Abfahrtstafel', 'MVV Departure Board'],
     text: ['Die nächsten Abfahrten deiner Haltestelle im Münchner Verkehrsverbund, in Echtzeit. Kein offizielles Angebot von MVV oder MVG.', 'The next departures from your stop in the Munich transport network, in real time. Not an official service of MVV or MVG.'] },
