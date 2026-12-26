@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ESP32-Projekte</title>
 <meta name="description" content="Übersicht meiner ESP32-Projekte für das LILYGO T-Display-S3: Demo im Browser, Installation, Anleitungen und Quellcode.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Crect x='5' y='9' width='22' height='14' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233f4348'/%3E%3Crect x='5' y='9' width='22' height='14' rx='2' fill='%23fff'/%3E%3C/svg%3E">
 <script>
 /* Sprache und Darstellung vor dem ersten Zeichnen setzen. Alle Seiten hier teilen sich einen localStorage, darum das Präfix. */
 var KEY = 'uebersicht.';
@@ -20,11 +20,11 @@ var KEY = 'uebersicht.';
 </script>
 <style>
 @font-face{font-family:'Raleway';src:url(font.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{--rad:4px;--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#000;--accfg:#fff;
+:root{--rad:4px;--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#3f4348;--accfg:#fff;
  --ok:#1e7e34;--okbg:#e5f2e8;--warn:#a33a06;--warnbg:#fbece4;--sat:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#fff;--accfg:#000;
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#c4c7cc;--accfg:#000;
  --ok:#30d158;--okbg:rgba(48,209,88,.14);--warn:#ff9f0a;--warnbg:rgba(255,159,10,.14)}}
-:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#fff;--accfg:#000;
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#c4c7cc;--accfg:#000;
  --ok:#30d158;--okbg:rgba(48,209,88,.14);--warn:#ff9f0a;--warnbg:rgba(255,159,10,.14)}
 *{box-sizing:border-box}
 html{background:var(--card);-webkit-text-size-adjust:100%}
