@@ -173,8 +173,16 @@ footer{font-size:14px;color:var(--mute)}
         Object.keys(p.werte).forEach(function (k) { var v = p.werte[k]; w.set(k, Array.isArray(v) ? T(v) : v); });
         f.contentWindow.fetch('/api/config', { method: 'POST', body: w });
       }
+      if (p.wechsel) { b._t = setInterval(function () { if (!document.hidden && Date.now() > (b._pause || 0)) { next(b, p, f); } }, 8000); }
     };
     b.insertBefore(f, b.querySelector('button'));
+  }
+  // Vorschau weiterschalten, damit auch ruhige Anzeigen zeigen, was sie können
+  function next(b, p, f) {
+    if (!f.contentDocument) { clearInterval(b._t); return; }
+    if (p.wechsel === 'boot') { press(b, 'boot', ['pointerdown', 'pointerup']); return; }
+    var s = f.contentDocument.querySelector(p.wechsel);
+    if (s) { s.selectedIndex = (s.selectedIndex + 1) % s.options.length; s.dispatchEvent(new f.contentWindow.Event('change', { bubbles: true })); }
   }
   // Knopf der Demo drücken
   function press(b, k, types) {
@@ -187,7 +195,7 @@ footer{font-size:14px;color:var(--mute)}
     types.forEach(function (n) { t.dispatchEvent(new f.contentWindow[/^pointer/.test(n) ? 'PointerEvent' : 'MouseEvent'](n, { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, button: 0 })); });
     return true;
   }
-  function stop(b) { var f = b.querySelector('iframe'); if (f) { f.remove(); } }
+  function stop(b) { clearInterval(b._t); var f = b.querySelector('iframe'); if (f) { f.remove(); } }
   function watch() {
     if (seen) { seen.disconnect(); }
     var boards = [].slice.call(document.querySelectorAll('.board'));
@@ -197,7 +205,7 @@ footer{font-size:14px;color:var(--mute)}
     boards.forEach(function (b) {
       seen.observe(b);
       ['key', 'boot'].forEach(function (k) {
-        var btn = b.querySelector('.' + k), fire = function (types) { return press(b, k, types); };
+        var btn = b.querySelector('.' + k), fire = function (types) { b._pause = Date.now() + 30000; return press(b, k, types); };
         if (!project(b)[k]) { btn.remove(); return; }
         // Drücken und Loslassen weitergeben, damit auch langes Halten wirkt
         btn.addEventListener('pointerdown', function (e) { if (e.button) { return; } if (calm.matches) { start(b); } try { btn.setPointerCapture(e.pointerId); } catch (x) {} fire(['pointerdown', 'mousedown']); });
