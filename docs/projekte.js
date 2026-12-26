@@ -29,7 +29,7 @@ var PROJEKTE = [
   { repo: 'esp32-air-traffic-monitor', key: '#dKey', boot: '#dBoot', tasten: ['BOOT oder Antippen wählt ein Flugzeug, KEY die Reichweite.', 'BOOT or a tap selects an aircraft, KEY changes the range.'],
     farbe: '#d98a00', getestet: true, bildEn: true, manifest: 'firmware/manifest.json', name: 'Air Traffic Monitor',
     text: ['Flugzeuge über dir, live auf einem kleinen Radar, mit Route und Flugdaten.', 'Aircraft above you, live on a small radar, with route and flight data.'] },
-  { repo: 'esp32-oszi-clock', live: 'display/', key: '#key', boot: '#boot', tasten: ['BOOT wechselt die Farbe, KEY die Ansicht. Halten: drehen, Zifferblatt.', 'BOOT changes the colour, KEY the view. Hold: rotate, dial.'],
+  { repo: 'esp32-oszi-clock', live: 'display/', key: '#kKey', boot: '#kBoot', tasten: ['BOOT wechselt die Farbe, KEY die Ansicht. Halten: drehen, Zifferblatt.', 'BOOT changes the colour, KEY the view. Hold: rotate, dial.'],
     farbe: '#0a7d44', getestet: true, manifest: 'firmware/manifest.json', name: ['Oszi-Uhr', 'Oscilloscope Clock'],
     text: ['Eine analoge Uhr, gezeichnet auf einem echten Oszilloskop. Auch als kleine Display-Uhr für das T-Display-S3.', 'An analogue clock drawn on a real oscilloscope. Also available as a small display clock for the T-Display-S3.'] },
   { repo: 'esp32-mini-cpu', bild: '#screen', key: '#keys .btn:nth-of-type(2)', boot: '#keys .btn', tasten: ['BOOT: Pause oder Schritt.', 'BOOT: pause or step.'],
