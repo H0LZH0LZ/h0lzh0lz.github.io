@@ -14,7 +14,7 @@ var PROJEKTE = [
     text: ['Eine Uhr, neun Anzeigen: Klappen, Nixie, VFD, LED, LCD, Punktmatrix, Wortuhr, Stromzähler und Platine.', 'One clock, nine displays: split-flap, Nixie, VFD, LED, LCD, dot matrix, word clock, power meter and circuit board.'] },
   { repo: 'esp32-mvv-abfahrt', key: '[data-k=key]', boot: '[data-k=boot]', tasten: ['BOOT wechselt die Haltestelle, KEY filtert.', 'BOOT changes the stop, KEY filters.'],
     getestet: false, bildEn: true, name: ['MVV-Abfahrtstafel', 'MVV Departure Board'],
-    text: ['Die nächsten Abfahrten deiner Haltestelle im Münchner Verkehrsverbund, in Echtzeit. Kein offizielles Angebot von MVV oder MVG.', 'The next departures from your stop in the Munich transport network, in real time. Not an official service of MVV or MVG.'] },
+    text: ['Die nächsten Abfahrten deiner Haltestelle im Münchner Verkehrsverbund, in Echtzeit. Mit Fahrplankarte im Browser. Kein offizielles Angebot von MVV oder MVG.', 'The next departures from your stop in the Munich transport network, in real time. With a network map in the browser. Not an official service of MVV or MVG.'] },
   { repo: 'esp32-weather-station', key: '[data-k=key]', boot: '[data-k=boot]', tasten: ['Wischen oder BOOT wechselt die Ansicht, KEY den Ort.', 'Swipe or press BOOT to change the view, KEY changes the place.'],
     getestet: false, bildEn: true, zweig: 'master', manifest: 'firmware/manifest.json', name: ['Wetterstation', 'Weather Station'],
     text: ['Wetter, Vorhersage und Regenradar für bis zu acht Orte. Ohne Konto, ohne API-Schlüssel.', 'Weather, forecast and rain radar for up to eight places. No account, no API key.'] },
@@ -36,7 +36,7 @@ var PROJEKTE = [
   { repo: 'esp32-mini-cpu', bild: '#screen', key: '#keys .btn:nth-of-type(2)', boot: '#keys .btn', tasten: ['BOOT: Pause oder Schritt.', 'BOOT: pause or step.'],
     getestet: true, name: ['Mini-CPU', 'Mini CPU'],
     text: ['Ein kleiner Prozessor zum Zusehen: Takt, Register, RAM und Rechenwerk, Schritt für Schritt.', 'A small processor to watch: clock, registers, RAM and ALU, step by step.'] },
-  { repo: 'esp32-textdisplay', liveZusatz: '&board=s3&vorschau', werte: { styles: 'flap,vfd,led,lcd,matrix', chars: 8, width: 42, thick: 8, fade: 40, text: ['Dein Text als Laufschrift', 'Your text as a marquee'] }, boot: '#bootBtn', tasten: ['BOOT wechselt den Stil, 1 Sekunde halten dreht die Anzeige.', 'BOOT changes the style, hold for 1 second to rotate the display.'],
+  { repo: 'esp32-textdisplay', liveZusatz: '&board=s3&vorschau', werte: { styles: 'flap,vfd,led,lcd,matrix,neon,crt', chars: 8, width: 42, thick: 8, fade: 40, text: ['Dein Text als Laufschrift', 'Your text as a marquee'] }, boot: '#bootBtn', tasten: ['BOOT wechselt den Stil, 1 Sekunde halten dreht die Anzeige.', 'BOOT changes the style, hold for 1 second to rotate the display.'],
     getestet: true, pdf: ['Anleitung-A4.pdf', 'Anleitung-A4-EN.pdf'], name: 'Textdisplay',
-    text: ['Eigener Text in fünf Stilen: Klappen, VFD, LED, LCD und Punktmatrix. Eingestellt mit dem Handy, ohne App und ohne Internet.', 'Your own text in five styles: split-flap, VFD, LED, LCD and dot matrix. Set from your phone, without an app or internet.'] },
+    text: ['Eigener Text in sieben Stilen: Neon, Klappen, Röhrenmonitor, VFD, LED, LCD und Punktmatrix. Eingestellt mit dem Handy, ohne App und ohne Internet.', 'Your own text in seven styles: neon, split-flap, CRT monitor, VFD, LED, LCD and dot matrix. Set from your phone, without an app or internet.'] },
 ];
