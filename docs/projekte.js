@@ -9,7 +9,7 @@
 //   wechsel    Vorschau alle 8 s weiterschalten: 'boot' = Taste drücken, sonst CSS-Auswahl eines Auswahlfelds. Pause, wenn jemand selbst drückt
 // Version und Datum holt sich die Seite selbst.
 var PROJEKTE = [
-  { repo: 'esp32-retro-clock', werte: { seconds: 1, styles: 511 }, key: '#kKey', boot: '#kBoot', tasten: ['BOOT wechselt den Stil, KEY zeigt das Datum.', 'BOOT changes the style, KEY shows the date.'],
+  { repo: 'esp32-retro-clock', werte: { seconds: 1 }, key: '#kKey', boot: '#kBoot', tasten: ['BOOT wechselt den Stil, KEY zeigt das Datum. Weitere Stile schaltet man in den Einstellungen ein.', 'BOOT changes the style, KEY shows the date. More styles can be switched on in the settings.'],
     getestet: false, bildEn: true, name: ['Retro-Uhr', 'Retro Clock'],
     text: ['Eine Uhr, neun Anzeigen: Klappen, Nixie, VFD, LED, LCD, Punktmatrix, Wortuhr, Stromzähler und Platine.', 'One clock, nine displays: split-flap, Nixie, VFD, LED, LCD, dot matrix, word clock, power meter and circuit board.'] },
   { repo: 'esp32-mvv-abfahrt', key: '[data-k=key]', boot: '[data-k=boot]', tasten: ['BOOT wechselt die Haltestelle, KEY filtert.', 'BOOT changes the stop, KEY filters.'],
@@ -36,7 +36,7 @@ var PROJEKTE = [
   { repo: 'esp32-mini-cpu', bild: '#screen', key: '#keys .btn:nth-of-type(2)', boot: '#keys .btn', tasten: ['BOOT: Pause oder Schritt.', 'BOOT: pause or step.'],
     getestet: true, name: ['Mini-CPU', 'Mini CPU'],
     text: ['Ein kleiner Prozessor zum Zusehen: Takt, Register, RAM und Rechenwerk, Schritt für Schritt.', 'A small processor to watch: clock, registers, RAM and ALU, step by step.'] },
-  { repo: 'esp32-textdisplay', liveZusatz: '&board=s3&vorschau', werte: { styles: 'flap,vfd,led,lcd,matrix,neon,crt', chars: 8, width: 42, thick: 8, fade: 40, text: ['Dein Text als Laufschrift', 'Your text as a marquee'] }, boot: '#bootBtn', tasten: ['BOOT wechselt den Stil, 1 Sekunde halten dreht die Anzeige.', 'BOOT changes the style, hold for 1 second to rotate the display.'],
+  { repo: 'esp32-textdisplay', liveZusatz: '&board=s3&vorschau', werte: { chars: 8, width: 42, thick: 8, fade: 40, text: ['Dein Text als Laufschrift', 'Your text as a marquee'] }, boot: '#bootBtn', tasten: ['BOOT 1 Sekunde halten dreht die Anzeige. Weitere Stile schaltet man in den Einstellungen ein.', 'Hold BOOT for 1 second to rotate the display. More styles can be switched on in the settings.'],
     getestet: true, pdf: ['Anleitung-A4.pdf', 'Anleitung-A4-EN.pdf'], name: 'Textdisplay',
     text: ['Eigener Text in sieben Stilen: Neon, Klappen, Röhrenmonitor, VFD, LED, LCD und Punktmatrix. Eingestellt mit dem Handy, ohne App und ohne Internet.', 'Your own text in seven styles: neon, split-flap, CRT monitor, VFD, LED, LCD and dot matrix. Set from your phone, without an app or internet.'] },
 ];
