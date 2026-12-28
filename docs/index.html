@@ -130,17 +130,18 @@ footer{font-size:14px;color:var(--mute)}
     [].forEach.call(document.querySelectorAll('.board'), stop);   // laufende Demos und ihre Zeitgeber beenden, bevor die Kacheln neu entstehen
     list.innerHTML = PROJEKTE.map(function (p) {
       var base = '/' + p.repo + '/', i = info[p.repo] || {}, pdf = p.pdf || ['Schnellstart.pdf', 'Quick-start.pdf'];
+      var soon = p.bald && !info[p.repo], git = 'https://github.com/H0LZH0LZ/' + p.repo + (en() ? '/blob/' + (p.zweig || 'main') + '/README.en.md' : '');
       var img = 'img/' + p.repo.replace('esp32-', '') + (en() && p.bildEn ? '-en' : '') + '.png';
       return '<article class="p" id="' + p.repo + '">' +
-        '<div class="pic"><div class="board" data-k="' + p.repo + '"><img src="' + img + '" width="640" height="340" alt="" loading="lazy">' +
+        '<div class="pic"><div class="board" data-k="' + p.repo + '"' + (soon ? ' data-aus' : '') + '><img src="' + img + '" width="640" height="340" alt="" loading="lazy">' +
         '<button type="button" class="key" aria-label="' + esc(T(p.name)) + ': KEY"></button><button type="button" class="boot" aria-label="' + esc(T(p.name)) + ': BOOT"></button></div>' +
-        '<p class="live">' + esc(T(p.tasten)) + '</p></div>' +
-        '<div class="in"><h3>' + link(base + q, esc(T(p.name)), '', true) + (i.version ? '<span class="ver">v' + esc(i.version) + '</span>' : '') + '</h3>' +
+        '<p class="live">' + esc(T(soon ? ['Standbild mit erfundenem Song. Die Demo folgt.', 'Still picture with a made-up track. The demo will follow.'] : p.tasten)) + '</p></div>' +
+        '<div class="in"><h3>' + link(soon ? git : base + q, esc(T(p.name)), '', true) + (i.version ? '<span class="ver">v' + esc(i.version) + '</span>' : '') + '</h3>' +
         '<p class="txt">' + esc(T(p.text)) + '</p>' +
         '<p class="st"><span class="chip ' + (p.getestet ? 'ok' : 'open') + '">' + (p.getestet ? T(['am Board getestet', 'tested on the board']) : T(['noch nicht am Board getestet', 'not yet tested on the board'])) + '</span>' +
-        (i.date ? '<span>' + T(['veröffentlicht am ', 'published ']) + i.date.toLocaleDateString(en() ? 'en-GB' : 'de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '</span>' : '') + '</p>' +
-        '<div class="links">' + link(base + q, T(['Projektseite', 'Project page']), '', true) + link(base + (p.demo === undefined ? 'demo/' : p.demo) + q + (p.demoAnker || ''), 'Demo', '', true) +
-        link(base + T(pdf), T(['Schnellstart (PDF)', 'Quick start (PDF)']), '', true) + link('https://github.com/H0LZH0LZ/' + p.repo + (en() ? '/blob/' + (p.zweig || 'main') + '/README.en.md' : ''), 'GitHub', '', true) +
+        (soon ? '<span>' + T(['Projektseite in Arbeit', 'project page in progress']) + '</span>' : '') + (i.date ? '<span>' + T(['veröffentlicht am ', 'published ']) + i.date.toLocaleDateString(en() ? 'en-GB' : 'de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + '</span>' : '') + '</p>' +
+        '<div class="links">' + (soon ? '' : link(base + q, T(['Projektseite', 'Project page']), '', true) + link(base + (p.demo === undefined ? 'demo/' : p.demo) + q + (p.demoAnker || ''), 'Demo', '', true) +
+        link(base + T(pdf), T(['Schnellstart (PDF)', 'Quick start (PDF)']), '', true)) + link(git, 'GitHub', '', true) +
         '</div></div></article>';
     }).join('');
     watch();
@@ -206,7 +207,7 @@ footer{font-size:14px;color:var(--mute)}
       seen.observe(b);
       ['key', 'boot'].forEach(function (k) {
         var btn = b.querySelector('.' + k), fire = function (types) { b._pause = Date.now() + 30000; return press(b, k, types); };
-        if (!project(b)[k]) { btn.remove(); return; }
+        if (!project(b)[k] || b.hasAttribute('data-aus')) { btn.remove(); return; }
         // Drücken und Loslassen weitergeben, damit auch langes Halten wirkt
         btn.addEventListener('pointerdown', function (e) { if (e.button) { return; } if (calm.matches) { start(b); } try { btn.setPointerCapture(e.pointerId); } catch (x) {} fire(['pointerdown', 'mousedown']); });
         btn.addEventListener('pointerup', function () { fire(['pointerup', 'mouseup', 'click']); });
