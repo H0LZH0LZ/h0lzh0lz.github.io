@@ -3,7 +3,7 @@
 Öffentliche Übersicht aller ESP32-Projekte. Aufbau siehe [`README.md`](README.md).
 
 - Antworte auf Deutsch und eher knapp. Commit-Texte auf Deutsch, Seite immer in Deutsch und Englisch.
-- Projekte stehen in `docs/projekte.js`. `getestet: true` nur setzen, wenn der Nutzer den Test am Board bestätigt hat. Dann auch im Projekt die erste Stelle der Version umstellen: `0` = nicht getestet, `1` = getestet, `2` = getestet und auf einem fremden Projekt aufgebaut (Oszi-Uhr, Air Traffic Monitor, Formelregen, Wetterstation). Mitte = größere, hinten = kleinere Änderungen (Regel des Nutzers vom 2026-12-28).
+- Projekte stehen in `docs/projekte.js`. Ändert sich der Aufbau der Einträge (nicht nur ein Text), in `docs/index.html` die Zahl hinter `projekte.js?` erhöhen, sonst bleibt die Seite bei Besuchern mit alter Liste im Browserspeicher leer. `getestet: true` nur setzen, wenn der Nutzer den Test am Board bestätigt hat. Dann auch im Projekt die erste Stelle der Version umstellen: `0` = nicht getestet, `1` = getestet, `2` = getestet und auf einem fremden Projekt aufgebaut (Oszi-Uhr, Air Traffic Monitor, Formelregen, Wetterstation). Mitte = größere, hinten = kleinere Änderungen (Regel des Nutzers vom 2026-12-28).
 - **Nicht aufnehmen** (Wunsch des Nutzers): Klimaknopf, Joysticks, Logik-Atlas. Auch keine Angaben zu Chats, die Seite ist öffentlich.
 - Akzentfarbe der Übersicht ist Dunkelgrau `#3f4348`, im dunklen Design Hellgrau `#c4c7cc` (Wunsch des Nutzers, gilt). Auch die Oberkanten der Kacheln sind grau, Projektfarben gibt es auf der Übersicht nicht (Wunsch des Nutzers); auf den Projektseiten bleiben sie.
 - Keine Abrufe von fremden Servern. Version und Datum kommen aus dem Manifest der Projektseiten auf derselben Adresse.
