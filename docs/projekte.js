@@ -6,6 +6,7 @@
 //   bildEn     es gibt img/<name>-en.png
 //   manifest, demo, demoAnker, pdf, zweig   nur, wenn es vom Üblichen abweicht
 //   bald       Projektseite noch in Arbeit: nur Standbild und GitHub-Link, bis ihr Manifest erreichbar ist, dann von selbst wie alle anderen
+//   auf        zugeklappter Bereich (<details>) der Demo, in dem das Display steckt; die Vorschau klappt ihn auf
 //   werte      Einstellungen, die die Vorschau zu Beginn setzt (/api/config der Demo), Texte auch als [deutsch, englisch]
 //   wechsel    Vorschau alle 8 s weiterschalten: 'boot' = Taste drücken, sonst CSS-Auswahl eines Auswahlfelds. Pause, wenn jemand selbst drückt
 // Version und Datum holt sich die Seite selbst.
@@ -40,7 +41,7 @@ var PROJEKTE = [
   { repo: 'esp32-textdisplay', liveZusatz: '&board=s3&vorschau', werte: { chars: 8, width: 42, thick: 8, fade: 40, text: ['Dein Text als Laufschrift', 'Your text as a marquee'] }, boot: '#bootBtn', tasten: ['BOOT 1 Sekunde halten dreht die Anzeige. Weitere Stile schaltet man in den Einstellungen ein.', 'Hold BOOT for 1 second to rotate the display. More styles can be switched on in the settings.'],
     getestet: true, pdf: ['Anleitung-A4.pdf', 'Anleitung-A4-EN.pdf'], name: 'Textdisplay',
     text: ['Eigener Text in sieben Stilen: Neon, Klappen, Röhrenmonitor, VFD, LED, LCD und Punktmatrix. Eingestellt mit dem Handy, ohne App und ohne Internet.', 'Your own text in seven styles: neon, split-flap, CRT monitor, VFD, LED, LCD and dot matrix. Set from your phone, without an app or internet.'] },
-  { repo: 'esp32-serato-companion', bald: true, liveZusatz: '&vorschau', key: '#kKey', boot: '#kBoot', tasten: ['BOOT wechselt die Ansicht, KEY die Sprache.', 'BOOT changes the view, KEY the language.'],
+  { repo: 'esp32-serato-companion', bald: true, auf: '#display', liveZusatz: '&vorschau', key: '#lcdbox [data-key=key]', boot: '#lcdbox [data-key=boot]', tasten: ['BOOT wechselt die Ansicht, KEY die Sprache.', 'BOOT changes the view, KEY the language.'],
     getestet: false, name: 'Serato Companion',
     text: ['Zeigt deinen Gästen, was gerade läuft: QR-Code, Titel und Interpret auf dem Display, alle gespielten Songs auf dem Handy. Braucht einen PC mit Serato DJ Pro. Kein Produkt von Serato.', 'Shows your guests what is playing: QR code, title and artist on the display, every played track on their phones. Needs a PC with Serato DJ Pro. Not a product of Serato.'] },
 ];

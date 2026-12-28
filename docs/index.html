@@ -168,6 +168,8 @@ footer{font-size:14px;color:var(--mute)}
         sel + '{visibility:visible!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#000!important;z-index:99999!important}' +
         'body :has(' + sel + '){transform:none!important;filter:none!important;contain:none!important;overflow:visible!important;backdrop-filter:none!important}';
       d.head.appendChild(c);
+      var z = p.auf && d.querySelector(p.auf);
+      if (z) { z.ontoggle = null; z.open = true; }   // ohne ontoggle, damit sich die Demo das Aufklappen nicht merkt
       setTimeout(function () { f.classList.add('on'); }, 700);
       if (p.werte) {
         var w = new f.contentWindow.URLSearchParams();
