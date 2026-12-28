@@ -69,13 +69,13 @@ html:not(.navoff) main{max-width:1200px}
 .board button::after{content:"";position:absolute;left:50%;top:45%;width:46%;height:47%;border-radius:4px;transform:translate(-50%,-50%)}
 .board .boot::after{top:54%}
 .board button:hover::after{box-shadow:0 0 0 3px var(--acc)}.board button:active::after{background:rgba(0,0,0,.35)}
-.live{margin:6px 0 0;font-size:13px;text-align:center;color:var(--mute)}
+.live{margin:6px 0 0;font-size:13px;line-height:1.5;text-align:center;color:var(--mute);white-space:nowrap}.live b{font-weight:600;color:var(--fg)}
 .p .in{display:flex;flex:1;flex-direction:column;padding:14px 16px 16px}
 .p h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font-size:19px;line-height:1.25}
 .p h3 a{color:inherit;text-decoration:none}.p h3 a:hover{text-decoration:underline}
 .ver{padding:1px 8px;border-radius:var(--rad);background:var(--card2);border:1px solid var(--line);font-size:12.5px;font-weight:600}
 .p .txt{flex:1;margin:8px 0 12px;font-size:15px}
-.st{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 12px;font-size:13px;color:var(--mute)}
+.st{display:grid;grid-template-rows:auto minmax(1.5em,auto);justify-items:start;gap:4px;margin:0 0 12px;font-size:13px;color:var(--mute)}
 .chip{padding:3px 9px;border-radius:99px;font-weight:600}
 .ok{color:var(--ok);background:var(--okbg)}.open{color:var(--warn);background:var(--warnbg)}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -135,7 +135,7 @@ footer{font-size:14px;color:var(--mute)}
       return '<article class="p" id="' + p.repo + '">' +
         '<div class="pic"><div class="board" data-k="' + p.repo + '"' + (soon ? ' data-aus' : '') + '><img src="' + img + '" width="640" height="340" alt="" loading="lazy">' +
         '<button type="button" class="key" aria-label="' + esc(T(p.name)) + ': KEY"></button><button type="button" class="boot" aria-label="' + esc(T(p.name)) + ': BOOT"></button></div>' +
-        '<p class="live">' + esc(T(soon ? ['Standbild mit erfundenem Song. Die Demo folgt.', 'Still picture with a made-up track. The demo will follow.'] : p.tasten)) + '</p></div>' +
+        '<p class="live">' + (soon ? T(['Standbild mit erfundenen Daten.<br>Die Demo folgt.', 'Still picture with made-up data.<br>The demo will follow.']) : '<b>BOOT</b> ' + esc(T(p.tasten.boot)) + '<br><b>KEY</b> ' + esc(T(p.tasten.key))) + '</p></div>' +
         '<div class="in"><h3>' + link(soon ? git : base + q, esc(T(p.name)), '', true) + (i.version ? '<span class="ver">v' + esc(i.version) + '</span>' : '') + '</h3>' +
         '<p class="txt">' + esc(T(p.text)) + '</p>' +
         '<p class="st"><span class="chip ' + (p.getestet ? 'ok' : 'open') + '">' + (p.getestet ? T(['am Board getestet', 'tested on the board']) : T(['noch nicht am Board getestet', 'not yet tested on the board'])) + '</span>' +
